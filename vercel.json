@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "angular",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/rover-visualizer-nasa/browser",
+  "outputDirectory": "dist/space/browser",
   "rewrites": [
     { "source": "/api/nasa/:path*", "destination": "/api/nasa?path=:path*" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }

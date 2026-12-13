@@ -4,7 +4,7 @@ import { persistedList } from './persisted';
 
 @Service()
 export class Favorites {
-  private readonly list = persistedList<Photo>('rover.favorites');
+  private readonly list = persistedList<Photo>('space.favorites');
   private readonly ids = computed(() => new Set(this.list().map((photo) => photo.id)));
 
   readonly items = this.list.asReadonly();

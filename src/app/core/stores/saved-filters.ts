@@ -12,7 +12,7 @@ export interface SavedFilter {
 
 @Service()
 export class SavedFilters {
-  private readonly list = persistedList<SavedFilter>('rover.filters');
+  private readonly list = persistedList<SavedFilter>('space.filters');
 
   readonly items = this.list.asReadonly();
 

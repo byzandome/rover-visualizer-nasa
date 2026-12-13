@@ -22,7 +22,7 @@ describe('Favorites', () => {
   });
 
   it('starts empty when storage is corrupt', () => {
-    localStorage.setItem('rover.favorites', '{oops');
+    localStorage.setItem('space.favorites', '{oops');
     expect(TestBed.inject(Favorites).items()).toEqual([]);
   });
 });

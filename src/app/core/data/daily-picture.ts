@@ -5,7 +5,7 @@ import { PictureOfTheDay } from '../models/space';
 import { APOD_REQUEST, parseApod } from './apod';
 import { newYorkClock } from './apod-schedule';
 
-const KEY = 'rover.apod';
+const KEY = 'space.apod';
 /** How long to wait before looking again for a picture that is late. */
 const RETRY_MS = 3_600_000;
 

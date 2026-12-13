@@ -63,7 +63,7 @@ describe('DailyPicture', () => {
   });
 
   it('fails when there is nothing to show', () => {
-    localStorage.setItem('rover.apod', '{oops');
+    localStorage.setItem('space.apod', '{oops');
     expect(visit('down').failed()).toBe(true);
   });
 });

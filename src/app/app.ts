@@ -11,10 +11,10 @@ export class App {
   protected readonly favorites = inject(Favorites);
   protected readonly links = [
     { path: '/', label: 'Overview', short: 'Home' },
-    { path: '/mars', label: 'Mars', short: 'Mars' },
+    { path: '/earth', label: 'Earth', short: 'Earth' },
     { path: '/asteroids', label: 'Asteroids', short: 'Rocks' },
     { path: '/space-weather', label: 'Space weather', short: 'Sun' },
-    { path: '/earth', label: 'Earth', short: 'Earth' },
+    { path: '/mars', label: 'Mars', short: 'Mars' },
     { path: '/favorites', label: 'Favorites', short: 'Saved' },
   ];
 }
