@@ -1,3 +1,6 @@
+@let t = i18n.t();
+@let locale = i18n.locale();
+
 <!-- Full bleed, and up under the floating header. -->
 <div class="relative left-1/2 -mt-26 mb-10 w-screen -translate-x-1/2 bg-void max-lg:pt-20">
   <app-earth-stage [asteroids]="asteroids.hasValue() ? asteroids.value() : []" />
@@ -5,7 +8,7 @@
     <app-state-view
       class="mx-auto block max-w-md px-4"
       kind="error"
-      message="This week’s asteroids are not available."
+      [message]="t.dashboard.asteroidsError"
       (retry)="asteroids.reload()"
     />
   }
@@ -20,40 +23,43 @@
           width="1920"
           height="1080"
           [alt]="apod.value().alt"
+          lang="en"
           loading="lazy"
           class="aspect-video w-full bg-hull object-cover"
         />
       }
       <div class="p-5">
-        <h2 id="apod-heading" class="heading">{{ apod.value().title }}</h2>
+        <h2 id="apod-heading" class="heading" lang="en">{{ apod.value().title }}</h2>
         <p class="mt-2 text-sm text-mist">
-          Astronomy picture of the day. Credit: {{ apod.value().credit }}
+          {{ t.dashboard.apodCredit(apod.value().credit) }}
         </p>
-        <p class="mt-3 line-clamp-4 text-pretty">{{ apod.value().explanation }}</p>
+        <p class="mt-3 line-clamp-4 text-pretty" lang="en">{{ apod.value().explanation }}</p>
         <a
           [href]="apod.value().link"
           target="_blank"
           rel="noopener"
           class="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
-          >Read it on NASA Science</a
+          >{{ t.dashboard.apodRead }}</a
         >
       </div>
     } @else {
       <img
         src="images/mars-astronaut.webp"
-        alt="Artist's view of an astronaut on Mars"
+        [alt]="t.dashboard.apodFallbackAlt"
         loading="lazy"
         width="1920"
         height="1080"
         class="aspect-video w-full bg-hull object-cover"
       />
       <div class="p-5">
-        <h2 id="apod-heading" class="heading">Astronomy picture of the day</h2>
+        <h2 id="apod-heading" class="heading">{{ t.dashboard.apodTitle }}</h2>
         <p class="mt-2 text-mist" role="status">
-          {{ apod.isLoading() ? 'Loading today’s picture…' : 'Today’s picture is not available.' }}
+          {{ apod.isLoading() ? t.dashboard.apodLoading : t.dashboard.apodError }}
         </p>
         @if (apod.error()) {
-          <button type="button" class="btn mt-3" (click)="apod.reload()">Try again</button>
+          <button type="button" class="btn mt-3" (click)="apod.reload()">
+            {{ t.state.retry }}
+          </button>
         }
       </div>
     }
@@ -61,7 +67,7 @@
 
   <div class="grid content-start gap-4 lg:col-span-2">
     <section aria-labelledby="earth-heading" class="rounded-lg p-5 glass">
-      <h2 id="earth-heading" class="heading">Our planet today</h2>
+      <h2 id="earth-heading" class="heading">{{ t.dashboard.planet }}</h2>
       @if (earth.hasValue() && earth.value()[0]; as image) {
         <a routerLink="/earth" class="mt-4 flex items-center gap-5">
           <img
@@ -73,9 +79,11 @@
             class="size-32 shrink-0 rounded-full bg-black"
           />
           <span>
-            <span class="block font-semibold underline underline-offset-4">See Earth</span>
+            <span class="block font-semibold underline underline-offset-4">{{
+              t.dashboard.seeEarth
+            }}</span>
             <span class="text-sm text-mist">
-              Photographed {{ image.takenAt | date: 'd MMM y' : 'UTC' }}
+              {{ t.dashboard.photographed((image.takenAt | date: 'd MMM y' : 'UTC' : locale)!) }}
             </span>
           </span>
         </a>
@@ -85,38 +93,38 @@
         <app-state-view
           class="mt-4"
           kind="error"
-          message="The latest Earth image is not available."
+          [message]="t.dashboard.earthError"
           (retry)="earth.reload()"
         />
       }
     </section>
 
     <section aria-labelledby="sun-heading" class="rounded-lg p-5 glass">
-      <h2 id="sun-heading" class="heading">The Sun lately</h2>
+      <h2 id="sun-heading" class="heading">{{ t.dashboard.sunLately }}</h2>
       @if (events.hasValue()) {
         <ul class="mt-4 grid gap-3">
           @for (event of latestEvents(); track event.id) {
             <li class="border-l-2 border-accent/50 pl-3">
-              <p class="font-semibold">{{ event.label }}</p>
+              <p class="font-semibold">{{ t.events[event.type] ?? event.label }}</p>
               <p class="text-sm text-mist tabular-nums">
-                {{ event.time | date: 'd MMM, HH:mm' : 'UTC' }} UTC
+                {{ event.time | date: 'd MMM, HH:mm' : 'UTC' : locale }} UTC
                 @if (event.speedKms) {
-                  at {{ event.speedKms | number }} km/s
+                  {{ t.dashboard.atSpeed((event.speedKms | number: undefined : locale)!) }}
                 }
               </p>
             </li>
           } @empty {
-            <li class="text-mist">No events in the last 30 days.</li>
+            <li class="text-mist">{{ t.dashboard.noEvents }}</li>
           }
         </ul>
-        <a routerLink="/space-weather" class="btn mt-4">See all space weather</a>
+        <a routerLink="/space-weather" class="btn mt-4">{{ t.dashboard.allWeather }}</a>
       } @else if (events.isLoading()) {
         <app-state-view class="mt-4" kind="loading" [compact]="true" />
       } @else {
         <app-state-view
           class="mt-4"
           kind="error"
-          message="Space weather is not available."
+          [message]="t.dashboard.weatherError"
           (retry)="events.reload()"
         />
       }
@@ -125,14 +133,15 @@
 </div>
 
 <section aria-labelledby="rovers-heading" class="pt-8">
-  <h2 id="rovers-heading" class="heading mb-4">Next stop: Mars</h2>
+  <h2 id="rovers-heading" class="heading mb-4">{{ t.dashboard.nextStop }}</h2>
   <div class="grid gap-4 md:grid-cols-2">
     @for (rover of rovers; track rover.id) {
       <article class="rounded-lg p-5 glass">
         <div class="mb-4 flex items-center justify-between gap-3">
           <h3 class="heading">{{ rover.name }}</h3>
           <a [routerLink]="['/mars', rover.id]" class="btn">
-            See photos<span class="sr-only"> from {{ rover.name }}</span>
+            {{ t.dashboard.seePhotos
+            }}<span class="sr-only"> {{ t.dashboard.fromRover(rover.name) }}</span>
           </a>
         </div>
         <app-rover-telemetry [rover]="rover" />

@@ -12,6 +12,7 @@ import { ROVERS } from '../../core/models/rover';
 import { StateView } from '../../shared/ui/state-view';
 import { RoverTelemetry } from '../mars/rover-telemetry';
 import { EarthStage } from './space/earth-stage';
+import { I18n } from '../../core/i18n/i18n';
 
 @Component({
   selector: 'app-dashboard',
@@ -19,6 +20,7 @@ import { EarthStage } from './space/earth-stage';
   templateUrl: './dashboard.html',
 })
 export default class Dashboard {
+  protected readonly i18n = inject(I18n);
   protected readonly rovers = [ROVERS.perseverance, ROVERS.curiosity];
 
   // Each module has its own request, so one outage never blanks the page.

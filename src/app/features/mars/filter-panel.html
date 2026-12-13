@@ -1,31 +1,33 @@
+@let t = i18n.t();
+
 <form [formRoot]="form" class="grid gap-5">
   <label class="grid gap-2 text-sm font-semibold">
-    Camera
+    {{ t.filters.camera }}
     <select class="field" [formField]="form.camera">
-      <option value="">All cameras</option>
+      <option value="">{{ t.gallery.allCameras }}</option>
       @for (camera of rover().cameras; track camera.id) {
-        <option [value]="camera.id">{{ camera.label }}</option>
+        <option [value]="camera.id">{{ t.cameras[camera.id] }}</option>
       }
     </select>
   </label>
 
   <fieldset class="grid gap-2">
-    <legend class="mb-2 text-sm font-semibold">Search by</legend>
+    <legend class="mb-2 text-sm font-semibold">{{ t.filters.searchBy }}</legend>
     <div class="flex gap-4">
       <label class="flex min-h-11 items-center gap-2 text-sm">
         <input type="radio" value="date" class="accent-accent" [formField]="form.mode" />
-        Earth date
+        {{ t.filters.earthDate }}
       </label>
       <label class="flex min-h-11 items-center gap-2 text-sm">
         <input type="radio" value="sol" class="accent-accent" [formField]="form.mode" />
-        Martian sol
+        {{ t.filters.sol }}
       </label>
     </div>
     @if (form.mode().value() === 'date') {
       <input
         type="date"
         class="field"
-        aria-label="Earth date"
+        [attr.aria-label]="t.filters.earthDate"
         [min]="rover().landed"
         [attr.max]="today"
         [formField]="form.date"
@@ -36,20 +38,22 @@
         inputmode="numeric"
         autocomplete="off"
         class="field"
-        aria-label="Martian sol"
+        [attr.aria-label]="t.filters.sol"
         placeholder="1000…"
         [formField]="form.sol"
       />
     }
-    <p class="text-xs text-mist">A sol is one Martian day, counted from the landing.</p>
+    <p class="text-xs text-mist">{{ t.filters.solHelp }}</p>
   </fieldset>
 
   <div class="grid gap-2">
-    <button type="submit" class="btn btn-primary">Search photos</button>
+    <button type="submit" class="btn btn-primary">{{ t.filters.search }}</button>
     <div class="grid grid-cols-2 gap-2 [&_.btn]:px-2 [&_.btn]:whitespace-nowrap">
-      <button type="button" class="btn" [disabled]="!filtered()" (click)="reset()">Reset</button>
+      <button type="button" class="btn" [disabled]="!filtered()" (click)="reset()">
+        {{ t.filters.reset }}
+      </button>
       <button type="button" class="btn" [disabled]="!filtered()" (click)="save.emit()">
-        Save search
+        {{ t.filters.save }}
       </button>
     </div>
   </div>

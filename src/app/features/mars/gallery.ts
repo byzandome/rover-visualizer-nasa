@@ -21,6 +21,7 @@ import { PhotoGrid } from '../../shared/ui/photo-grid';
 import { StateView } from '../../shared/ui/state-view';
 import { FilterPanel } from './filter-panel';
 import { PhotoFeed } from './photo-feed';
+import { I18n } from '../../core/i18n/i18n';
 
 @Component({
   selector: 'app-gallery',
@@ -40,6 +41,7 @@ import { PhotoFeed } from './photo-feed';
   templateUrl: './gallery.html',
 })
 export class Gallery {
+  protected readonly i18n = inject(I18n);
   /** Route and query parameters. The URL is the source of truth for the search. */
   readonly rover = input.required<RoverId>();
   readonly sol = input<string>();
@@ -104,11 +106,12 @@ export class Gallery {
   }
 
   protected describe({ filters }: SavedFilter): string {
+    const t = this.i18n.t();
     const camera = cameraCodes(this.rover(), filters.camera).length
-      ? this.info().cameras.find((c) => c.id === filters.camera)?.label
-      : 'All cameras';
+      ? t.cameras[filters.camera]
+      : t.gallery.allCameras;
     const when =
-      filters.sol !== null ? `sol ${filters.sol}` : filters.date ? filters.date : 'today';
+      filters.sol !== null ? `sol ${filters.sol}` : filters.date ? filters.date : t.gallery.today;
     return `${camera}, ${when}`;
   }
 }

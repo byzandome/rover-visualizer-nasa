@@ -7,44 +7,44 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'Space',
+    title: 'overview',
     loadComponent: () => import('./features/dashboard/dashboard'),
   },
   {
     path: 'mars',
-    title: 'Mars rovers · Space',
+    title: 'mars',
     loadComponent: () => import('./features/mars/rovers').then((m) => m.Rovers),
   },
   {
     path: 'mars/:rover',
     canMatch: [knownRover],
-    title: 'Mars photos · Space',
+    title: 'marsPhotos',
     loadComponent: () => import('./features/mars/gallery').then((m) => m.Gallery),
   },
   { path: 'gallery/:rover', redirectTo: 'mars/:rover' },
   {
     path: 'asteroids',
-    title: 'Asteroids · Space',
+    title: 'asteroids',
     loadComponent: () => import('./features/asteroids/asteroids'),
   },
   {
     path: 'space-weather',
-    title: 'Space weather · Space',
+    title: 'spaceWeather',
     loadComponent: () => import('./features/space-weather/space-weather'),
   },
   {
     path: 'earth',
-    title: 'Earth · Space',
+    title: 'earth',
     loadComponent: () => import('./features/earth/earth'),
   },
   {
     path: 'favorites',
-    title: 'Favorites · Space',
+    title: 'favorites',
     loadComponent: () => import('./features/favorites/favorites-page'),
   },
   {
     path: '**',
-    title: 'Not found · Space',
+    title: 'notFound',
     loadComponent: () => import('./features/not-found/not-found'),
   },
 ];

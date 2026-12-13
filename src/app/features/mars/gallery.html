@@ -1,5 +1,8 @@
-<app-page-header [heading]="info().name" [description]="info().summary">
-  <a routerLink="/mars" class="btn">All rovers</a>
+@let t = i18n.t();
+@let locale = i18n.locale();
+
+<app-page-header [heading]="info().name" [description]="t.rovers[info().id].summary">
+  <a routerLink="/mars" class="btn">{{ t.gallery.allRovers }}</a>
 </app-page-header>
 
 <div class="grid gap-4" [class.lg:grid-cols-[18rem_1fr]]="info().status === 'active'">
@@ -12,7 +15,7 @@
         aria-controls="filters"
         (click)="sheetOpen.set(true)"
       >
-        <app-icon name="filters" /> Filters
+        <app-icon name="filters" /> {{ t.gallery.filters }}
       </button>
 
       @if (sheetOpen()) {
@@ -26,13 +29,13 @@
       <aside
         id="filters"
         tabindex="-1"
-        aria-label="Filters"
+        [attr.aria-label]="t.gallery.filters"
         class="rounded-lg p-5 glass max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:max-h-[85dvh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-b-none max-lg:bg-hull lg:sticky lg:top-24"
         [class.max-lg:hidden]="!sheetOpen()"
         (keydown.escape)="sheetOpen.set(false)"
       >
         <button type="button" class="btn mb-4 w-full lg:hidden" (click)="sheetOpen.set(false)">
-          Close filters
+          {{ t.gallery.closeFilters }}
         </button>
         <app-filter-panel
           [rover]="info()"
@@ -42,14 +45,14 @@
         />
 
         @if (savedHere().length) {
-          <h2 class="heading mt-8 mb-2">Saved searches</h2>
+          <h2 class="heading mt-8 mb-2">{{ t.gallery.saved }}</h2>
           <ul class="grid gap-2">
             @for (item of savedHere(); track item.id) {
               <li class="flex items-center gap-2">
                 <a
                   [routerLink]="['/mars', item.rover]"
                   [queryParams]="params(item)"
-                  class="flex min-h-11 flex-1 items-center rounded-lg px-3 text-sm tile hover:bg-white/10"
+                  class="flex min-h-11 flex-1 items-center rounded-lg px-3 text-sm tile hover:bg-frost/10"
                   (click)="sheetOpen.set(false)"
                 >
                   {{ describe(item) }}
@@ -57,7 +60,7 @@
                 <button
                   type="button"
                   class="btn-icon"
-                  [attr.aria-label]="'Remove saved search ' + describe(item)"
+                  [attr.aria-label]="t.gallery.removeSaved(describe(item))"
                   (click)="remove(item)"
                 >
                   <app-icon name="close" />
@@ -69,8 +72,8 @@
         <div aria-live="polite">
           @if (removed(); as item) {
             <p class="mt-4 flex items-center justify-between gap-2 text-sm">
-              Removed {{ describe(item) }}
-              <button type="button" class="btn" (click)="undo(item)">Undo</button>
+              {{ t.gallery.removed(describe(item)) }}
+              <button type="button" class="btn" (click)="undo(item)">{{ t.gallery.undo }}</button>
             </p>
           }
         </div>
@@ -78,22 +81,21 @@
     </div>
   }
 
-  <section aria-label="Photos" class="min-w-0">
+  <section [attr.aria-label]="t.gallery.photos" class="min-w-0">
     @if (info().status === 'archive') {
       <p class="mb-4 rounded-lg px-4 py-3 text-sm text-mist tile">
-        This mission ended on {{ info().ended | date: 'd MMM y' }}. These pictures come from the
-        NASA image library, which does not record the sol or camera of each one.
+        {{ t.gallery.ended((info().ended | date: 'd MMM y' : undefined : locale)!) }}
       </p>
     }
     @if (feed.total() !== null) {
       <p class="mb-3 text-sm text-mist tabular-nums" role="status">
-        {{ feed.total() | number }} photos found
+        {{ t.gallery.found((feed.total() | number: undefined : locale)!) }}
       </p>
     }
 
     @if (feed.showingLatest()) {
       <p class="mb-4 rounded-lg px-4 py-3 text-sm text-mist tile" role="status">
-        No photos from today yet. Showing the most recent ones.
+        {{ t.gallery.latest }}
       </p>
     }
 
@@ -105,24 +107,19 @@
           <app-state-view kind="loading" />
         }
         @case ('error') {
-          <app-state-view
-            kind="error"
-            message="NASA did not send these photos. Check your connection and try again."
-            (retry)="feed.retry()"
-          />
+          <app-state-view kind="error" [message]="t.gallery.error" (retry)="feed.retry()" />
         }
         @default {
           @if (!feed.photos().length) {
-            <app-state-view
-              kind="empty"
-              message="No photos match this search. Try another date, sol or camera."
-            />
+            <app-state-view kind="empty" [message]="t.gallery.empty" />
           } @else if (feed.hasMore()) {
             <div class="grid justify-items-center" (appInView)="feed.loadMore()">
-              <button type="button" class="btn" (click)="feed.loadMore()">Load more photos</button>
+              <button type="button" class="btn" (click)="feed.loadMore()">
+                {{ t.gallery.more }}
+              </button>
             </div>
           } @else {
-            <p class="text-center text-sm text-mist">That is every photo for this search.</p>
+            <p class="text-center text-sm text-mist">{{ t.gallery.end }}</p>
           }
         }
       }

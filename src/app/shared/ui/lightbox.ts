@@ -12,8 +12,10 @@ import {
 } from '@angular/core';
 import { Photo } from '../../core/models/photo';
 import { ROVERS } from '../../core/models/rover';
+import { cameraName } from '../../core/i18n/camera-name';
 import { Favorites } from '../../core/stores/favorites';
 import { Icon } from './icon';
+import { I18n } from '../../core/i18n/i18n';
 
 @Component({
   selector: 'app-lightbox',
@@ -21,13 +23,21 @@ import { Icon } from './icon';
   templateUrl: './lightbox.html',
 })
 export class Lightbox {
+  protected readonly i18n = inject(I18n);
   readonly photos = input.required<Photo[]>();
   /** Position in `photos`, or `null` when closed. */
   readonly index = model<number | null>(null);
 
   protected readonly favorites = inject(Favorites);
   protected readonly rovers = ROVERS;
-  protected readonly notice = signal('');
+  protected cameraName(photo: Photo): string {
+    return cameraName(this.i18n.t(), photo);
+  }
+  protected readonly notice = signal<'' | 'copied' | 'shareFailed'>('');
+  protected readonly noticeText = computed(() => {
+    const notice = this.notice();
+    return notice && this.i18n.t().photo[notice];
+  });
   protected readonly photo = computed(() => {
     const index = this.index();
     return index === null ? undefined : this.photos()[index];
@@ -71,11 +81,11 @@ export class Lightbox {
         await navigator.share({ title: photo.title, url: photo.full });
       } else {
         await navigator.clipboard.writeText(photo.full);
-        this.notice.set('Link copied');
+        this.notice.set('copied');
       }
     } catch (error) {
       // Closing the share sheet rejects too, and is not a failure.
-      if ((error as Error).name !== 'AbortError') this.notice.set('The link could not be shared');
+      if ((error as Error).name !== 'AbortError') this.notice.set('shareFailed');
     }
   }
 

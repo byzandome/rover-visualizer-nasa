@@ -1,4 +1,5 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, inject } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n';
 
 /** Loading, empty and error placeholders, so every module fails the same way. */
 @Component({
@@ -7,7 +8,7 @@ import { Component, input, output } from '@angular/core';
   template: `
     @if (kind() === 'loading') {
       <div role="status" class="grid gap-3" [class]="compact() ? '' : 'sm:grid-cols-3'">
-        <span class="sr-only">Loading</span>
+        <span class="sr-only">{{ i18n.t().state.loading }}</span>
         <div class="skeleton h-28"></div>
         <div class="skeleton h-28"></div>
         <div class="skeleton h-28"></div>
@@ -18,13 +19,16 @@ import { Component, input, output } from '@angular/core';
           {{ message() }}
         </p>
         @if (kind() === 'error') {
-          <button type="button" class="btn" (click)="retry.emit()">Try again</button>
+          <button type="button" class="btn" (click)="retry.emit()">
+            {{ i18n.t().state.retry }}
+          </button>
         }
       </div>
     }
   `,
 })
 export class StateView {
+  protected readonly i18n = inject(I18n);
   readonly kind = input.required<'loading' | 'empty' | 'error'>();
   readonly message = input('');
   readonly compact = input(false);

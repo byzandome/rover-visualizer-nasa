@@ -1,24 +1,25 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, inject } from '@angular/core';
 import { daysAgo } from '../../core/data/api-request';
-import { EVENT_LABELS, eventsRequest, parseNotifications } from '../../core/data/donki';
+import { eventsRequest, parseNotifications } from '../../core/data/donki';
 import { PageHeader } from '../../shared/ui/page-header';
 import { StateView } from '../../shared/ui/state-view';
+import { I18n } from '../../core/i18n/i18n';
 
 @Component({
   selector: 'app-space-weather',
   imports: [DatePipe, DecimalPipe, PageHeader, StateView],
   host: { class: 'block' },
   template: `
-    <app-page-header
-      heading="Space weather"
-      description="Solar eruptions and their effects over the last 30 days, from NASA’s DONKI notifications."
-    />
+    @let t = i18n.t();
+    @let locale = i18n.locale();
+
+    <app-page-header [heading]="t.weather.heading" [description]="t.weather.description" />
 
     @if (events.hasValue()) {
       @if (events.value().length) {
-        <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter by event type">
+        <div class="mb-6 flex flex-wrap gap-2" role="group" [attr.aria-label]="t.weather.filter">
           <button
             type="button"
             class="btn"
@@ -26,7 +27,7 @@ import { StateView } from '../../shared/ui/state-view';
             [attr.aria-pressed]="!type()"
             (click)="type.set('')"
           >
-            All ({{ events.value().length }})
+            {{ t.weather.all(events.value().length) }}
           </button>
           @for (option of types(); track option.id) {
             <button
@@ -36,7 +37,7 @@ import { StateView } from '../../shared/ui/state-view';
               [attr.aria-pressed]="type() === option.id"
               (click)="type.set(option.id)"
             >
-              {{ option.label }} ({{ option.count }})
+              {{ t.events[option.id] ?? option.id }} ({{ option.count }})
             </button>
           }
         </div>
@@ -49,46 +50,44 @@ import { StateView } from '../../shared/ui/state-view';
                 aria-hidden="true"
               ></span>
               <article class="rounded-lg p-5 tile">
-                <h2 class="heading">{{ event.label }}</h2>
+                <h2 class="heading">{{ t.events[event.type] ?? event.label }}</h2>
                 <p class="mt-2 text-sm text-mist tabular-nums">
                   <time [attr.datetime]="event.time">
-                    {{ event.time | date: 'd MMM y, HH:mm' : 'UTC' }} UTC
+                    {{ event.time | date: 'd MMM y, HH:mm' : 'UTC' : locale }} UTC
                   </time>
                   @if (event.speedKms) {
-                    <span class="ml-3 text-accent">{{ event.speedKms | number }} km/s</span>
+                    <span class="ml-3 text-accent"
+                      >{{ event.speedKms | number: undefined : locale }} km/s</span
+                    >
                   }
                 </p>
-                <p class="mt-3 max-w-prose text-pretty break-words">{{ event.summary }}</p>
+                <p class="mt-3 max-w-prose text-pretty break-words" lang="en">
+                  {{ event.summary }}
+                </p>
                 <a
                   [href]="event.url"
                   target="_blank"
                   rel="noopener"
                   class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
                 >
-                  Read the full notification
+                  {{ t.weather.read }}
                 </a>
               </article>
             </li>
           }
         </ol>
       } @else {
-        <app-state-view
-          kind="empty"
-          message="The Sun has been quiet: no notifications in 30 days."
-        />
+        <app-state-view kind="empty" [message]="t.weather.empty" />
       }
     } @else if (events.isLoading()) {
       <app-state-view kind="loading" />
     } @else {
-      <app-state-view
-        kind="error"
-        message="The space weather service did not answer."
-        (retry)="events.reload()"
-      />
+      <app-state-view kind="error" [message]="t.weather.error" (retry)="events.reload()" />
     }
   `,
 })
 export default class SpaceWeather {
+  protected readonly i18n = inject(I18n);
   protected readonly type = signal('');
   protected readonly events = httpResource(() => eventsRequest(daysAgo(29), daysAgo(0)), {
     parse: parseNotifications,
@@ -100,6 +99,6 @@ export default class SpaceWeather {
   protected readonly types = computed(() => {
     const counts = new Map<string, number>();
     for (const event of this.all()) counts.set(event.type, (counts.get(event.type) ?? 0) + 1);
-    return [...counts].map(([id, count]) => ({ id, count, label: EVENT_LABELS[id] ?? id }));
+    return [...counts].map(([id, count]) => ({ id, count }));
   });
 }

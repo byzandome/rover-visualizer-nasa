@@ -1,8 +1,9 @@
-import { Component, computed, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, input, linkedSignal, output, inject } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { localToday } from '../../core/data/api-request';
 import { NO_FILTERS, PhotoFilters } from '../../core/models/photo';
 import { Rover } from '../../core/models/rover';
+import { I18n } from '../../core/i18n/i18n';
 
 @Component({
   selector: 'app-filter-panel',
@@ -10,6 +11,7 @@ import { Rover } from '../../core/models/rover';
   templateUrl: './filter-panel.html',
 })
 export class FilterPanel {
+  protected readonly i18n = inject(I18n);
   readonly rover = input.required<Rover>();
   readonly filters = input.required<PhotoFilters>();
   readonly searched = output<PhotoFilters>();

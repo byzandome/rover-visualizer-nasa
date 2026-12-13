@@ -13,8 +13,6 @@ export interface Rover {
   landed: string;
   /** Last contact, only for finished missions. */
   ended?: string;
-  site: string;
-  summary: string;
   cameras: CameraGroup[];
 }
 
@@ -30,8 +28,6 @@ export const ROVERS: Record<RoverId, Rover> = {
     name: 'Perseverance',
     status: 'active',
     landed: '2021-02-18',
-    site: 'Jezero crater',
-    summary: 'Collecting rock cores in an ancient river delta.',
     cameras: [
       camera('navcam', 'Navigation', 'NAVCAM_LEFT', 'NAVCAM_RIGHT'),
       camera('mastcam-z', 'Mastcam-Z', 'MCZ_LEFT', 'MCZ_RIGHT'),
@@ -47,8 +43,6 @@ export const ROVERS: Record<RoverId, Rover> = {
     name: 'Curiosity',
     status: 'active',
     landed: '2012-08-06',
-    site: 'Gale crater',
-    summary: 'Climbing Mount Sharp and reading its layers of Martian climate.',
     cameras: [
       camera('mastcam', 'Mastcam', 'MAST_LEFT', 'MAST_RIGHT'),
       camera('navcam', 'Navigation', 'NAV_LEFT_B', 'NAV_RIGHT_B'),
@@ -65,8 +59,6 @@ export const ROVERS: Record<RoverId, Rover> = {
     status: 'archive',
     landed: '2004-01-25',
     ended: '2018-06-10',
-    site: 'Meridiani Planum',
-    summary: 'Built for 90 days, drove for more than 14 years.',
     cameras: [],
   },
   spirit: {
@@ -75,8 +67,6 @@ export const ROVERS: Record<RoverId, Rover> = {
     status: 'archive',
     landed: '2004-01-04',
     ended: '2010-03-22',
-    site: 'Gusev crater',
-    summary: 'Explored the Columbia Hills until it was caught in soft soil.',
     cameras: [],
   },
 };

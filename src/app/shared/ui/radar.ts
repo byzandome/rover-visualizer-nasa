@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, signal, inject } from '@angular/core';
 import { Asteroid } from '../../core/models/space';
+import { I18n } from '../../core/i18n/i18n';
 
 const INNER = 16;
 const OUTER = 96;
@@ -24,6 +25,7 @@ function angleFor(id: string): number {
   templateUrl: './radar.html',
 })
 export class Radar {
+  protected readonly i18n = inject(I18n);
   readonly asteroids = input.required<Asteroid[]>();
 
   protected readonly active = signal<Asteroid | null>(null);
