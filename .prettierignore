@@ -1,0 +1,9 @@
+.claude
+.angular
+dist
+coverage
+node_modules
+package-lock.json
+skills-lock.json
+src/testing/fixtures
+.vscode
