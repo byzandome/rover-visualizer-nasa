@@ -1,19 +1,31 @@
 # Space
 
-A space dashboard built on NASA open data: the Earth first, then the planets around it.
-Minimal and flat, in dark or light, in English or Spanish. Its home is [space.zandome.dev](https://space.zandome.dev).
+[![The Space overview: a line-art Earth with its day and night, and the asteroids passing by this week](.github/assets/header.png)](https://space.zandome.dev)
 
-## What is in it
+What is happening around our planet right now? Space answers with NASA open data: which asteroids
+are passing by this week, what the Sun has been throwing at us, how the Earth looked from deep space
+and what the rovers are seeing on Mars.
 
-- **Overview**: a line-art globe you can turn and zoom (Ctrl or Command + scroll), with the current
-  day and night, city lights, solar time on each meridian and the asteroids passing by this week.
-- **Earth**: full-disc images from the EPIC camera aboard DSCOVR.
-- **Asteroids**: near-Earth objects on a radar and a table.
-- **Space weather**: solar events of the last 30 days.
-- **Mars**: photos from Perseverance and Curiosity, plus the Spirit and Opportunity archives, with
-  filters kept in the URL, a full-screen viewer, favorites and saved searches.
+**[Explore it live at space.zandome.dev](https://space.zandome.dev)**
 
-It also shows NASA's Astronomy Picture of the Day.
+## What you can do
+
+- **See the Earth as it is now.** Turn the globe to follow the line between day and night, spot the
+  city lights on the dark side and read the solar time on each meridian.
+- **Watch the asteroids go by.** The week's close approaches surround the globe. Pick one to learn
+  when it passes, how far away, how fast and how big it is, then open its orbit at JPL. The
+  potentially hazardous ones are marked, and a radar and a table compare them all.
+- **Look back from 1.5 million kilometres.** Browse the whole sunlit side of the planet, day by day,
+  as photographed by the EPIC camera aboard DSCOVR.
+- **Check the Sun's mood.** Follow the last 30 days of solar flares, coronal mass ejections and
+  geomagnetic storms, with the full NASA notification for each.
+- **Walk on Mars through its rovers.** See the latest photos from Perseverance and Curiosity, search
+  them by sol, date or camera, or dig into the archives of Spirit and Opportunity. Opportunity was
+  built for 90 days and drove for more than 14 years.
+- **Keep what you find.** Save favorite photos and searches, share a picture or download the
+  original.
+
+Every visit also brings NASA's Astronomy Picture of the Day.
 
 ## Run it
 
