@@ -13,7 +13,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { Asteroid } from '../../../core/models/space';
+import { Theme } from '../../../core/theme';
 import { Scene, SCENE_FACTORY } from './scene';
+import { I18n } from '../../../core/i18n/i18n';
 
 /** A drag shorter than this is a click. */
 const CLICK_SLOP = 6;
@@ -25,9 +27,11 @@ const CLICK_SLOP = 6;
   host: { class: 'block' },
 })
 export class EarthStage {
+  protected readonly i18n = inject(I18n);
   readonly asteroids = input.required<readonly Asteroid[]>();
 
   private readonly factory = inject(SCENE_FACTORY);
+  private readonly theme = inject(Theme);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly list = viewChild.required<ElementRef<HTMLUListElement>>('list');
   private readonly scene = signal<Scene | null>(null);
@@ -35,7 +39,9 @@ export class EarthStage {
   private drag: { x: number; y: number; travelled: number } | null = null;
 
   protected readonly unavailable = signal(false);
-  protected readonly spinning = signal(!matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  protected readonly spinning = signal(
+    !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+  );
   protected readonly selectedId = signal<string | null>(null);
   protected readonly selected = computed(() =>
     this.asteroids().find((asteroid) => asteroid.id === this.selectedId()),
@@ -46,6 +52,7 @@ export class EarthStage {
 
   constructor() {
     afterNextRender(() => void this.build());
+    effect(() => this.scene()?.setTheme(this.theme.mode()));
     effect(() => this.scene()?.setAsteroids(this.asteroids()));
     effect(() => this.scene()?.select(this.selected()?.id ?? null));
     effect(() => this.scene()?.setSpinning(this.spinning()));

@@ -1,5 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import { Asteroid } from '../../../core/models/space';
+import { ThemeMode } from '../../../core/theme';
 
 /** What the stage needs from the 3D view. */
 export interface Scene {
@@ -10,6 +11,7 @@ export interface Scene {
   rotate(dx: number, dy: number): void;
   zoom(factor: number): void;
   setSpinning(spinning: boolean): void;
+  setTheme(theme: ThemeMode): void;
   dispose(): void;
 }
 

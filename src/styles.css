@@ -2,6 +2,9 @@
 @import '@fontsource-variable/instrument-sans';
 @import 'tailwindcss';
 
+/* Dark is the base; `data-theme` on <html> picks the light one. */
+@custom-variant dark (&:where(:not([data-theme='light'] *)));
+
 @theme {
   --color-void: #010102;
   --color-hull: #08090d;
@@ -11,8 +14,8 @@
   --color-accent: #ffc857;
   --color-hazard: #ff7b8a;
   --color-danger: #e5484d;
-  --color-line: rgb(255 255 255 / 0.12);
-  --color-pane: rgb(255 255 255 / 0.03);
+  --color-line: rgb(233 240 255 / 0.12);
+  --color-pane: rgb(233 240 255 / 0.03);
   --font-display: 'Michroma', ui-sans-serif, sans-serif;
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
@@ -20,6 +23,24 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --star-near: rgb(255 255 255 / 0.35);
+    --star-far: rgb(190 215 255 / 0.25);
+  }
+
+  /* The same tokens on paper. The amber is darkened to keep text contrast. */
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --color-void: #f4f6fb;
+    --color-hull: #ffffff;
+    --color-frost: #0d1424;
+    --color-mist: #465470;
+    --color-accent: #855300;
+    --color-hazard: #b0112c;
+    --color-danger: #c4202f;
+    --color-line: rgb(13 20 36 / 0.16);
+    --color-pane: rgb(255 255 255 / 0.65);
+    --star-near: rgb(13 20 36 / 0.2);
+    --star-far: rgb(13 20 36 / 0.12);
   }
 
   html {
@@ -40,15 +61,15 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(1px 1px at 20px 30px, rgb(255 255 255 / 0.35), transparent) 0 0 / 190px 170px,
-      radial-gradient(1px 1px at 90px 120px, rgb(190 215 255 / 0.25), transparent) 0 0 / 260px 230px,
+      radial-gradient(1px 1px at 20px 30px, var(--star-near), transparent) 0 0 / 190px 170px,
+      radial-gradient(1px 1px at 90px 120px, var(--star-far), transparent) 0 0 / 260px 230px,
       var(--color-void);
   }
 
   /* Thin bar with no track, so it does not cut through the panes. */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+    scrollbar-color: color-mix(in srgb, var(--color-frost) 18%, transparent) transparent;
   }
 
   /* Browsers without the standard properties. */
@@ -61,7 +82,7 @@
 
     ::-webkit-scrollbar-thumb {
       border-radius: 3px;
-      background: rgb(255 255 255 / 0.18);
+      background: color-mix(in srgb, var(--color-frost) 18%, transparent);
     }
   }
 
@@ -121,7 +142,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-pane px-5 text-sm font-semibold transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-45;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-pane px-5 text-sm font-semibold transition-colors hover:bg-frost/10 disabled:cursor-not-allowed disabled:opacity-45;
   }
 
   .btn-primary {
@@ -129,7 +150,7 @@
   }
 
   .btn-icon {
-    @apply inline-grid size-11 place-items-center rounded-lg border border-line bg-void/70 text-sm transition-colors hover:bg-white/15 disabled:opacity-35;
+    @apply inline-grid size-11 place-items-center rounded-lg border border-line bg-void/70 text-sm transition-colors hover:bg-frost/15 disabled:opacity-35;
   }
 
   .field {
@@ -137,6 +158,6 @@
   }
 
   .skeleton {
-    @apply animate-pulse rounded-lg bg-white/8 motion-reduce:animate-none;
+    @apply animate-pulse rounded-lg bg-frost/8 motion-reduce:animate-none;
   }
 }

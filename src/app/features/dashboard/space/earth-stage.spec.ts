@@ -25,6 +25,7 @@ describe('EarthStage', () => {
       rotate: vi.fn(),
       zoom: vi.fn(),
       setSpinning: vi.fn(),
+      setTheme: vi.fn(),
       dispose: vi.fn(),
     } satisfies Scene;
   }

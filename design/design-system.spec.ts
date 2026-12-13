@@ -16,6 +16,7 @@ const RULES: [string, RegExp][] = [
     /\brounded-(sm|md|xl|2xl|3xl|4xl|\[)/,
   ],
   ['one accent colour', /-(ion|rust|solar|terra|near)\b|--accent:/],
+  ['theme colours only, so both themes work', /-white\b/],
   ['flat surfaces, no shadows', /\b(drop-|text-)?shadow(-\w+)?\b(?!\w)/],
   ['pane padding is p-5', /\bp-[678] [^"']*\b(glass|tile)\b|\b(glass|tile)\b[^"']* p-[678]\b/],
   [

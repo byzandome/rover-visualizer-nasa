@@ -29,6 +29,7 @@ import { feature, mesh } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import land from 'world-atlas/land-50m.json';
 import { Asteroid } from '../../../core/models/space';
+import { ThemeMode } from '../../../core/theme';
 import {
   cityPoints,
   distanceRadius,
@@ -39,10 +40,10 @@ import {
   unwrapRing,
   yawToShow,
 } from './orbit';
-import { flat, surface } from './flat-material';
+import { flat, paint, paintSurface, surface } from './flat-material';
+import { Palette, PALETTES } from './palette';
 import { Scene } from './scene';
 
-const COLORS = { near: 0xc3cbdb, danger: 0xff5a62, moon: 0x8fb6ff, line: 0xdfe6f5, sun: 0xffc857 };
 const DISTANCE = 6;
 const SPIN = 0.00004;
 const LABEL_PX = 24;
@@ -56,7 +57,14 @@ export class SpaceScene implements Scene {
   private readonly marker = new Group();
   private readonly clocks = new Group();
   private readonly sun = { value: new Vector3() };
-  private readonly terminator = ring(1.004, COLORS.sun, 0.75);
+  private palette: Palette = PALETTES.dark;
+  private readonly terminator = ring(1.004, this.palette.sun, 0.75);
+  private readonly moonRing = ring(distanceRadius(1), this.palette.moon, 0.25);
+  private readonly sky = stars(this.palette.stars);
+  private readonly ground: ShaderMaterial;
+  private readonly coasts: ShaderMaterial;
+  private readonly grid: ShaderMaterial;
+  private selected: string | null = null;
   /** The outline of the globe, which stays put while it turns. */
   private readonly limb = new LineLoop(
     new BufferGeometry().setFromPoints(
@@ -65,7 +73,7 @@ export class SpaceScene implements Scene {
         return new Vector3(Math.cos(angle), Math.sin(angle), 0);
       }),
     ),
-    new LineBasicMaterial({ color: COLORS.line, opacity: 0.45, transparent: true }),
+    new LineBasicMaterial({ color: this.palette.line, opacity: 0.45, transparent: true }),
   );
   private readonly clock: number;
   private readonly resizer: ResizeObserver;
@@ -83,12 +91,14 @@ export class SpaceScene implements Scene {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
     const { sun } = this;
-    const globe = new Mesh(new SphereGeometry(1, 96, 64), surface(sun, landMask()));
-    const coasts = new LineSegments(
-      coastlines(),
-      flat(sun, [0.93, 0.95, 1, 0.85], [0.55, 0.62, 0.75, 0.55]),
-    );
-    const grid = new LineSegments(graticule(), flat(sun, [1, 1, 1, 0.12], [1, 1, 1, 0.08]));
+    const { coastDay, coastNight, gridDay, gridNight } = this.palette;
+    this.ground = surface(sun, landMask());
+    paintSurface(this.ground, this.palette);
+    this.coasts = flat(sun, coastDay, coastNight);
+    this.grid = flat(sun, gridDay, gridNight);
+    const globe = new Mesh(new SphereGeometry(1, 96, 64), this.ground);
+    const coasts = new LineSegments(coastlines(), this.coasts);
+    const grid = new LineSegments(graticule(), this.grid);
 
     this.world.add(
       globe,
@@ -96,11 +106,11 @@ export class SpaceScene implements Scene {
       coasts,
       this.terminator,
       this.clocks,
-      ring(distanceRadius(1), COLORS.moon, 0.25),
+      this.moonRing,
       this.rocks,
       this.marker,
     );
-    this.scene.add(stars(), this.limb, this.world);
+    this.scene.add(this.sky, this.limb, this.world);
     this.showTime();
     this.clock = window.setInterval(() => {
       this.showTime();
@@ -127,7 +137,7 @@ export class SpaceScene implements Scene {
     clear(this.rocks);
     const shape = boulder();
     for (const asteroid of asteroids) {
-      const color = asteroid.hazardous ? COLORS.danger : COLORS.near;
+      const color = asteroid.hazardous ? this.palette.danger : this.palette.near;
       const rock = new Mesh(shape, new MeshBasicMaterial({ color }));
       rock.rotation.set(asteroid.missLunar, asteroid.velocityKms, 0);
       rock.position.copy(placeByDistance(asteroid.id, asteroid.missLunar));
@@ -149,26 +159,9 @@ export class SpaceScene implements Scene {
   }
 
   select(id: string | null): void {
-    clear(this.marker);
-    const asteroid = this.asteroids.find((item) => item.id === id);
-    if (asteroid) {
-      const color = asteroid.hazardous ? COLORS.danger : COLORS.near;
-      const spot = new Vector3().copy(placeByDistance(asteroid.id, asteroid.missLunar));
-      const orbit = ring(spot.length(), color, 0.85);
-      // Tilt the circle so that it runs through the object.
-      orbit.quaternion.setFromUnitVectors(new Vector3(1, 0, 0), spot.clone().normalize());
-      const beam = new Line(
-        new BufferGeometry().setFromPoints([spot.clone().setLength(1.02), spot]),
-        new LineBasicMaterial({ color }),
-      );
-      const target = new Mesh(
-        new RingGeometry(0.11, 0.125, 48),
-        new MeshBasicMaterial({ color: 0xffffff, transparent: true }),
-      );
-      target.position.copy(spot);
-      target.onBeforeRender = () => target.quaternion.copy(this.facingCamera(this.marker));
-      this.marker.add(orbit, beam, target);
-
+    this.selected = id;
+    const spot = this.mark();
+    if (spot) {
       // Go the short way round.
       const { y } = this.world.rotation;
       const turn = yawToShow(spot) - y;
@@ -179,6 +172,46 @@ export class SpaceScene implements Scene {
         this.turnTo = null;
       }
     }
+    this.draw();
+  }
+
+  /** Draws the orbit and target of the selected object, and says where it is. */
+  private mark(): Vector3 | null {
+    clear(this.marker);
+    const asteroid = this.asteroids.find((item) => item.id === this.selected);
+    if (!asteroid) return null;
+    const color = asteroid.hazardous ? this.palette.danger : this.palette.near;
+    const spot = new Vector3().copy(placeByDistance(asteroid.id, asteroid.missLunar));
+    const orbit = ring(spot.length(), color, 0.85);
+    // Tilt the circle so that it runs through the object.
+    orbit.quaternion.setFromUnitVectors(new Vector3(1, 0, 0), spot.clone().normalize());
+    const beam = new Line(
+      new BufferGeometry().setFromPoints([spot.clone().setLength(1.02), spot]),
+      new LineBasicMaterial({ color }),
+    );
+    const target = new Mesh(
+      new RingGeometry(0.11, 0.125, 48),
+      new MeshBasicMaterial({ color: this.palette.target, transparent: true }),
+    );
+    target.position.copy(spot);
+    target.onBeforeRender = () => target.quaternion.copy(this.facingCamera(this.marker));
+    this.marker.add(orbit, beam, target);
+    return spot;
+  }
+
+  setTheme(theme: ThemeMode): void {
+    const palette = PALETTES[theme];
+    this.palette = palette;
+    paintSurface(this.ground, palette);
+    paint(this.coasts, palette.coastDay, palette.coastNight);
+    paint(this.grid, palette.gridDay, palette.gridNight);
+    tint(this.limb, palette.line);
+    tint(this.terminator, palette.sun);
+    tint(this.moonRing, palette.moon);
+    tint(this.sky, palette.stars);
+    this.showTime();
+    this.setAsteroids(this.asteroids);
+    this.mark();
     this.draw();
   }
 
@@ -234,7 +267,7 @@ export class SpaceScene implements Scene {
     this.terminator.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), this.sun.value);
     clear(this.clocks);
     for (let meridian = -180; meridian < 180; meridian += 30) {
-      const label = timeLabel(solarTime(meridian, now));
+      const label = timeLabel(solarTime(meridian, now), this.palette);
       label.position.copy(toVector(0, meridian, 1.06));
       this.clocks.add(label);
     }
@@ -410,15 +443,15 @@ function segments(points: number[]): BufferGeometry {
   return new BufferGeometry().setAttribute('position', new Float32BufferAttribute(points, 3));
 }
 
-function timeLabel(text: string): Sprite {
+function timeLabel(text: string, { labelBack, labelText }: Palette): Sprite {
   const canvas = Object.assign(document.createElement('canvas'), { width: 128, height: 48 });
   const context = canvas.getContext('2d')!;
-  context.fillStyle = '#000';
+  context.fillStyle = labelBack;
   context.fillRect(14, 8, 100, 32);
   context.font = '600 26px "Instrument Sans Variable", sans-serif';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
-  context.fillStyle = '#dfe6f5';
+  context.fillStyle = labelText;
   context.fillText(text, 64, 25);
   const sprite = new Sprite(
     new SpriteMaterial({ map: new CanvasTexture(canvas), sizeAttenuation: false }),
@@ -437,7 +470,11 @@ function ring(radius: number, color: number, opacity: number): LineLoop {
   );
 }
 
-function stars(): Points {
+function tint(object: Object3D, color: number): void {
+  ((object as Mesh).material as MeshBasicMaterial).color.set(color);
+}
+
+function stars(color: number): Points {
   const positions: number[] = [];
   // Evenly spread on a distant sphere, without randomness.
   for (let i = 0; i < 700; i++) {
@@ -450,7 +487,7 @@ function stars(): Points {
   return new Points(
     geometry,
     new PointsMaterial({
-      color: 0xbfd6ff,
+      color,
       size: 1,
       sizeAttenuation: false,
       opacity: 0.45,
