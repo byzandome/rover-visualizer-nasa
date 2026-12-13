@@ -1,5 +1,15 @@
 # space
 
+## 1.1.0
+
+### Minor Changes
+
+- ed4f0ef: New favicon and app icons, link previews, sitemap and a description for each page. Keyboard and screen reader users now land on the content when they change pages.
+
+### Patch Changes
+
+- 52f5cf4: Fix the NASA API proxy, which answered 500 on Vercel.
+
 ## 1.0.0
 
 ### Major Changes
