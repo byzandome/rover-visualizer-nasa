@@ -1,8 +1,9 @@
 # Agent guide
 
-Rover Visualizer is a space dashboard built on NASA open data: Mars rover photos, near-Earth
-asteroids, space weather, Earth imagery and the Astronomy Picture of the Day. It is a static
-Angular app plus one Vercel function, and it is not affiliated with NASA.
+Space is a space dashboard built on NASA open data. The Earth comes first (a live globe,
+full-disc imagery, the asteroids passing by and the Sun's weather), then the other planets, which for
+now means Mars rover photos. It also shows the Astronomy Picture of the Day. It is a static Angular
+app plus one Vercel function, and it is not affiliated with NASA.
 
 ## Ground rules
 
@@ -33,6 +34,10 @@ Run lint, tests and build before calling a change done.
 
 Angular 22 (standalone, zoneless, signals, Signal Forms, `httpResource`/`rxResource`), Tailwind
 CSS 4, Vitest, TypeScript 6. No component library and no chart library.
+Three.js draws the 3D Earth on the overview; it is loaded on demand from `features/dashboard/space`,
+with the geometry in `orbit.ts` so it can be tested without WebGL. Textures in `public/images`
+are not used for colour: the globe is flat line art, with coastlines from `world-atlas`
+(Natural Earth) and city lights sampled from NASA Black Marble.
 
 ## Layout
 
@@ -83,14 +88,19 @@ plus a test.
 
 ## Design system
 
-Dark, deep space, glass. Tokens live in `@theme` in `src/styles.css`.
+Black, minimal, flat glass. Tokens live in `@theme` in `src/styles.css`, and
+`design/design-system.spec.ts` fails when a template steps outside these rules.
 
-- Surfaces: `glass` (blurred) for a few large panels, `tile` (no blur) for anything repeated.
-- Each module sets `--accent`: rust for Mars, ion cyan for asteroids, solar yellow for space
-  weather, terra blue for Earth. Chart marks use `near` and `danger`, validated for colour vision
-  deficiencies; keep the ring on hazardous objects so colour is not the only cue.
-- Type: Michroma for headings, Instrument Sans for everything else.
-- Sentence case. No all-caps eyebrow labels.
+- Colour: one accent (`accent`, amber) for primary actions, selection and highlights. `hazard` and
+  `danger` only mark potentially hazardous objects, always with a ring too, so colour is not the only
+  cue. Text is `frost`, secondary text `mist`, borders `line`, pane fill `pane`.
+- Surfaces: `glass` (blurred) for a few large panes, `tile` (same look, no blur) for anything
+  repeated. No shadows.
+- Shape: `rounded-lg` everywhere; `rounded-full` only for dots and round images.
+- Spacing: panes `p-5`, grids `gap-4`, sections `pb-8`.
+- Type: Michroma for headings, with two levels, `title` (page) and `heading` (pane); Instrument Sans
+  for everything else. Sentence case. No all-caps eyebrow labels.
+- Controls: `btn`, `btn-primary`, `btn-icon` and `field`. Do not style buttons one by one.
 - WCAG 2.2 AA: visible focus, 44px targets, reduced motion and reduced transparency respected.
 
 ## Skills
