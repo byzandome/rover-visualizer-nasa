@@ -1,0 +1,134 @@
+@let t = i18n.t();
+@let locale = i18n.locale();
+
+<div class="relative isolate flex flex-col lg:h-[max(40rem,100svh)]" (wheel)="wheel($event)">
+  <div class="relative h-[62svh] min-h-104 lg:absolute lg:inset-0 lg:h-auto">
+    <!-- The list next to it is the accessible way to reach every object. -->
+    <canvas
+      #canvas
+      aria-hidden="true"
+      class="size-full cursor-grab touch-pan-y active:cursor-grabbing"
+      (pointerdown)="press($event)"
+      (pointermove)="move($event)"
+      (pointerup)="release($event)"
+      (pointercancel)="cancel()"
+    ></canvas>
+    @if (unavailable()) {
+      <p class="absolute inset-x-4 top-1/2 text-center text-mist" role="status">
+        {{ t.stage.unavailable }}
+      </p>
+    }
+  </div>
+
+  <div
+    class="pointer-events-none relative mx-auto flex w-full max-w-7xl grow flex-col gap-8 px-4 pb-8 *:pointer-events-auto sm:px-6 lg:flex-row lg:items-center lg:justify-between"
+  >
+    <h1 class="rounded-lg p-5 font-sans glass lg:w-60">
+      <span class="block font-display text-6xl tabular-nums">{{ asteroids().length }}</span>
+      <span class="mt-3 block text-mist">{{ t.stage.passing }}</span>
+      <span class="mt-4 flex items-center gap-2 text-sm">
+        <span class="size-2.5 rounded-full border-2 border-hazard" aria-hidden="true"></span>
+        {{ t.stage.hazardous(hazardous()) }}
+      </span>
+    </h1>
+
+    <div class="flex flex-col gap-4 lg:w-60">
+      <ul
+        #list
+        [attr.aria-label]="t.stage.listLabel"
+        class="max-h-68 overflow-y-auto overscroll-contain rounded-lg glass motion-safe:scroll-smooth"
+      >
+        @for (asteroid of asteroids(); track asteroid.id) {
+          <li class="border-b border-line last:border-0">
+            <button
+              type="button"
+              class="flex min-h-11 w-full items-center justify-between gap-3 px-3 text-left text-sm text-mist hover:text-frost aria-pressed:bg-frost/10 aria-pressed:text-frost"
+              [attr.aria-pressed]="selectedId() === asteroid.id"
+              (click)="toggle(asteroid.id)"
+            >
+              <span class="flex items-center gap-2">
+                <span
+                  class="size-2 shrink-0 rounded-full"
+                  [class]="asteroid.hazardous ? 'border-2 border-hazard' : 'bg-mist'"
+                  aria-hidden="true"
+                ></span>
+                {{ asteroid.name }}
+                @if (asteroid.hazardous) {
+                  <span class="sr-only">, {{ t.stage.hazardousMark }}</span>
+                }
+              </span>
+              <span class="shrink-0 tabular-nums">
+                {{ asteroid.missLunar | number: '1.1-1' : locale }} LD
+              </span>
+            </button>
+          </li>
+        } @empty {
+          <li class="px-2 py-2 text-sm text-mist">{{ t.stage.listEmpty }}</li>
+        }
+      </ul>
+
+      @if (selected(); as asteroid) {
+        <div class="rounded-lg p-4 glass">
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm tabular-nums">
+            <dt class="text-mist">{{ t.stage.date }}</dt>
+            <dd>{{ asteroid.date | date: 'EEE d MMM' : undefined : locale }}</dd>
+            <dt class="text-mist">{{ t.stage.passesAt }}</dt>
+            <dd>{{ asteroid.missKm | number: '1.0-0' : locale }} km</dd>
+            <dt class="text-mist">{{ t.stage.speed }}</dt>
+            <dd>{{ asteroid.velocityKms | number: '1.1-1' : locale }} km/s</dd>
+            <dt class="text-mist">{{ t.stage.diameter }}</dt>
+            <dd>
+              {{
+                t.stage.range(
+                  (asteroid.diameterMin | number: '1.0-0' : locale)!,
+                  (asteroid.diameterMax | number: '1.0-0' : locale)!
+                )
+              }}
+            </dd>
+          </dl>
+          <a
+            [href]="asteroid.url"
+            target="_blank"
+            rel="noopener"
+            class="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+            >{{ t.stage.orbit }}</a
+          >
+        </div>
+      }
+    </div>
+
+    <div
+      class="flex flex-col items-center gap-1 lg:absolute lg:bottom-6 lg:left-1/2 lg:-translate-x-1/2"
+    >
+      <div class="flex gap-2">
+        <button
+          type="button"
+          class="btn-icon"
+          [attr.aria-label]="t.stage.zoomOut"
+          (click)="zoom(1 / 1.25)"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          class="btn-icon"
+          [attr.aria-label]="spinning() ? t.stage.pause : t.stage.resume"
+          (click)="spinning.set(!spinning())"
+        >
+          <span aria-hidden="true">{{ spinning() ? '❚❚' : '▶' }}</span>
+        </button>
+        <button
+          type="button"
+          class="btn-icon"
+          [attr.aria-label]="t.stage.zoomIn"
+          (click)="zoom(1.25)"
+        >
+          +
+        </button>
+      </div>
+      <p class="text-center text-xs text-mist">
+        {{ t.stage.hint }}
+      </p>
+    </div>
+  </div>
+</div>

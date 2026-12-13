@@ -1,0 +1,94 @@
+@let t = i18n.t();
+@let locale = i18n.locale();
+
+<app-page-header [heading]="t.asteroids.heading" [description]="t.asteroids.description">
+  <div class="flex gap-2" role="group" [attr.aria-label]="t.asteroids.window">
+    <button
+      type="button"
+      class="btn"
+      [class.btn-primary]="days() === 1"
+      [attr.aria-pressed]="days() === 1"
+      (click)="days.set(1)"
+    >
+      {{ t.asteroids.today }}
+    </button>
+    <button
+      type="button"
+      class="btn"
+      [class.btn-primary]="days() === 7"
+      [attr.aria-pressed]="days() === 7"
+      (click)="days.set(7)"
+    >
+      {{ t.asteroids.week }}
+    </button>
+  </div>
+</app-page-header>
+
+@if (asteroids.hasValue()) {
+  @if (asteroids.value().length) {
+    <p class="mb-4 text-mist" role="status">
+      {{ t.asteroids.count(asteroids.value().length, hazardous()) }}
+    </p>
+    <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div class="rounded-lg p-5 glass">
+        <app-radar [asteroids]="asteroids.value()" />
+      </div>
+      <div
+        class="overflow-x-auto rounded-lg tile"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="t.asteroids.table"
+      >
+        <table class="w-full text-left text-sm tabular-nums">
+          <thead class="text-mist">
+            <tr class="border-b border-line">
+              <th scope="col" class="px-4 py-3">{{ t.asteroids.object }}</th>
+              <th scope="col" class="px-4 py-3">{{ t.asteroids.closest }}</th>
+              <th scope="col" class="px-4 py-3 text-right">{{ t.asteroids.distance }}</th>
+              <th scope="col" class="px-4 py-3 text-right">{{ t.asteroids.width }}</th>
+              <th scope="col" class="px-4 py-3 text-right">{{ t.asteroids.speed }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (asteroid of asteroids.value(); track asteroid.id) {
+              <tr class="border-b border-line last:border-0">
+                <th scope="row" class="px-4 py-3 whitespace-nowrap">
+                  <a
+                    [href]="asteroid.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="underline underline-offset-4"
+                    >{{ asteroid.name }}</a
+                  >
+                  @if (asteroid.hazardous) {
+                    <span class="block text-xs text-hazard">{{ t.asteroids.hazardous }}</span>
+                  }
+                </th>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  {{ asteroid.date | date: 'd MMM' : undefined : locale }}
+                </td>
+                <td class="px-4 py-3 text-right">
+                  {{ asteroid.missLunar | number: '1.1-1' : locale }}
+                </td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                  {{ asteroid.diameterMin | number: '1.0-0' : locale }}–{{
+                    asteroid.diameterMax | number: '1.0-0' : locale
+                  }}
+                </td>
+                <td class="px-4 py-3 text-right">
+                  {{ asteroid.velocityKms | number: '1.1-1' : locale }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  } @else {
+    <app-state-view kind="empty" [message]="t.asteroids.empty" />
+  }
+} @else if (asteroids.isLoading()) {
+  <app-state-view kind="loading" />
+} @else {
+  <app-state-view kind="error" [message]="t.asteroids.error" (retry)="asteroids.reload()" />
+}

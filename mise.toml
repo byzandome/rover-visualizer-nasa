@@ -1,0 +1,5 @@
+# Project-scoped tools. Run `mise install` once; nothing is installed globally.
+[tools]
+node = "26.15.0"
+"npm:agent-browser" = "0.45.0"
+"npm:vercel" = "69.1.0"

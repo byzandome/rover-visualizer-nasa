@@ -1,0 +1,103 @@
+@let t = i18n.t();
+@let locale = i18n.locale();
+
+<dialog
+  #dialog
+  [attr.aria-label]="t.photo.viewer"
+  tabindex="-1"
+  class="m-0 h-dvh max-h-none w-screen max-w-none overscroll-contain bg-void/95 p-0 text-frost"
+  (close)="close()"
+  (keydown.arrowLeft)="step(-1)"
+  (keydown.arrowRight)="step(1)"
+>
+  @if (photo(); as photo) {
+    <div class="flex h-full flex-col pb-[env(safe-area-inset-bottom)]">
+      <div class="flex items-center justify-between gap-4 p-4">
+        <p class="text-sm text-mist tabular-nums">
+          {{ t.photo.position(index()! + 1, photos().length) }}
+        </p>
+        <button type="button" class="btn-icon" [attr.aria-label]="t.photo.close" (click)="close()">
+          <app-icon name="close" />
+        </button>
+      </div>
+
+      <div
+        class="relative min-h-0 flex-1 touch-pan-y px-4"
+        (pointerdown)="swipeFrom($event)"
+        (pointerup)="swipeTo($event)"
+      >
+        <img
+          [src]="photo.src"
+          width="1200"
+          height="900"
+          [alt]="photo.title"
+          lang="en"
+          class="size-full object-contain select-none"
+          draggable="false"
+        />
+        <button
+          type="button"
+          class="btn-icon absolute top-1/2 left-4 -translate-y-1/2"
+          [attr.aria-label]="t.photo.previous"
+          [disabled]="index() === 0"
+          (click)="step(-1)"
+        >
+          <app-icon name="previous" />
+        </button>
+        <button
+          type="button"
+          class="btn-icon absolute top-1/2 right-4 -translate-y-1/2"
+          [attr.aria-label]="t.photo.next"
+          [disabled]="index() === photos().length - 1"
+          (click)="step(1)"
+        >
+          <app-icon name="next" />
+        </button>
+      </div>
+
+      <div class="m-4 flex flex-wrap items-center justify-between gap-4 rounded-lg p-4 glass">
+        <div class="min-w-0">
+          <p class="font-semibold text-pretty" lang="en">{{ photo.title }}</p>
+          <p class="mt-1 text-sm text-mist">
+            {{ rovers[photo.rover].name }}, {{ photo.takenAt | date: 'd MMM y' : 'UTC' : locale }}
+            @if (photo.sol !== null) {
+              (sol {{ photo.sol }})
+            }
+            @if (photo.cameraName) {
+              {{ t.photo.camera(cameraName(photo)) }}
+            }
+          </p>
+          <p class="text-xs text-mist">{{ photo.credit }}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <p class="text-sm" aria-live="polite">{{ noticeText() }}</p>
+          <button
+            type="button"
+            class="btn-icon"
+            [attr.aria-pressed]="favorites.has(photo.id)"
+            [attr.aria-label]="t.photo.favorite"
+            (click)="favorites.toggle(photo)"
+          >
+            <app-icon name="heart" [filled]="favorites.has(photo.id)" />
+          </button>
+          <button
+            type="button"
+            class="btn-icon"
+            [attr.aria-label]="t.photo.share"
+            (click)="share(photo)"
+          >
+            <app-icon name="share" />
+          </button>
+          <button
+            type="button"
+            class="btn-icon"
+            [attr.aria-label]="t.photo.download"
+            (click)="download(photo)"
+          >
+            <app-icon name="download" />
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</dialog>

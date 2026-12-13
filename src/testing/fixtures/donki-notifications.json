@@ -1,0 +1,96 @@
+[
+  {
+    "messageType": "RBE",
+    "messageID": "20261114-AL-001",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/49556/1",
+    "messageIssueTime": "2026-11-14T21:34Z",
+    "linkedEvents": [
+      {
+        "activityID": "2026-11-08T21:10:00-RBE-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/RBE/49462/-1"
+      }
+    ],
+    "messageBody": "## Community Coordinated Modeling Center Database Of Notifications, Knowledge, Information ( CCMC DONKI )\n## Message Type: Space Weather Notification - Continued Radiation Belt Enhancement\n##\n## Message Issue Date: 2026-11-14T21:34:46Z\n## Message ID: 20261114-AL-001\n##\n## Disclaimer: NOAA's Space Weather Prediction Center is the United States Government official source for space weather forecasts. This \"Experimental Research Information\" consists of preliminary NASA research products and should be interpreted and used accordingly.\n\n\n## Summary:\n\nSignificantly elevated energetic electron fluxes in the Earth's outer radiation belt. GOES \"greater than 2.0 MeV\" integral electron flux remains elevated above the threshold of 1000 pfu since 2026-11-12T07:35Z.\n\nThe elevated energetic electron flux levels observed since 2026-11-08T21:10Z are caused by a coronal hole high speed stream starting on 2026-11-06, reaching maximum sustained speeds of approximately 780 km/s (see notifications 20261108-AL-002, 20261110-AL-003, 20261112-AL-001). The solar wind speed observed at L1 is currently around 405 km/s.\n\nNASA spacecraft at GEO, MEO and other orbits passing through or in the vicinity of the Earth's outer radiation belt can be impacted.\n\nActivity ID: 2026-11-08T21:10:00-RBE-001. \n\n## Notes: \n\n\n\nCommunity Coordinated Modeling Center Database Of Notifications, Knowledge, Information (CCMC DONK"
+  },
+  {
+    "messageType": "RBE",
+    "messageID": "20261116-AL-002",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/49596/1",
+    "messageIssueTime": "2026-11-16T21:32Z",
+    "linkedEvents": [
+      {
+        "activityID": "2026-11-08T21:10:00-RBE-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/RBE/49462/-1"
+      }
+    ],
+    "messageBody": "## Community Coordinated Modeling Center Database Of Notifications, Knowledge, Information ( CCMC DONKI )\n## Message Type: Space Weather Notification - Continued Radiation Belt Enhancement\n##\n## Message Issue Date: 2026-11-16T21:32:01Z\n## Message ID: 20261116-AL-002\n##\n## Disclaimer: NOAA's Space Weather Prediction Center is the United States Government official source for space weather forecasts. This \"Experimental Research Information\" consists of preliminary NASA research products and should be interpreted and used accordingly.\n\n\n## Summary:\n\nSignificantly elevated energetic electron fluxes in the Earth's outer radiation belt. GOES \"greater than 2.0 MeV\" integral electron flux remains elevated, recently crossing the threshold of 1000 pfu at 2026-11-16T07:45Z.\n\nThe elevated energetic electron flux levels observed since 2026-11-08T21:10Z are caused by a coronal hole high speed stream starting on 2026-11-06, reaching maximum sustained speeds of approximately 780 km/s (see notifications 20261108-AL-001, 20261108-AL-002, 20261110-AL-003, 20261112-AL-001, 20261114-AL-001). The solar wind speed observed at L1 is currently around 290 km/s.\n\nNASA spacecraft at GEO, MEO and other orbits passing through or in the vicinity of the Earth's outer radiation belt can be impacted.\n\nActivity ID: 2026-11-08T21:10:00-RBE-001. \n\n## Notes: \n\n\n\nCommunity Coordinated Modeling Center Database Of Noti"
+  },
+  {
+    "messageType": "CME",
+    "messageID": "20261115-AL-001",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/49561/1",
+    "messageIssueTime": "2026-11-15T01:21Z",
+    "linkedEvents": [
+      {
+        "activityID": "2026-11-14T22:15:00-CME-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CME/49557/-1"
+      },
+      {
+        "activityID": "2026-11-14T22:15:00-CME-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CMEAnalysis/49558/-1"
+      },
+      {
+        "activityID": "WSA-ENLIL/49560/1",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/WSA-ENLIL/49560/-1"
+      }
+    ],
+    "messageBody": "## Community Coordinated Modeling Center Database Of Notifications, Knowledge, Information ( CCMC DONKI )\n## Message Type: Space Weather Notification - CME (Parker Solar Probe, OSIRIS-APEX, Europa Clipper)\n##\n## Message Issue Date: 2026-11-15T01:21:21Z\n## Message ID: 20261115-AL-001\n##\n## Disclaimer: NOAA's Space Weather Prediction Center is the United States Government official source for space weather forecasts. This \"Experimental Research Information\" consists of preliminary NASA research products and should be interpreted and used accordingly.\n\n\n## Summary:\n\nC-type CME detected by GOES / SOHO. \n\nStart time of the event: 2026-11-14T22:15Z.\n\nEstimated speed: ~624 km/s.\n\nEstimated opening half-angle: 36 deg.\n\nDirection (lon./lat.): -70/36 in Heliocentric Earth Equatorial coordinates.\n\nActivity ID: 2026-11-14T22:15:00-CME-001\n\nBased on preliminary analysis by the Moon to Mars Space Weather Analysis Office and heliospheric modeling carried out at NASA Community Coordinated Modeling Center, it is estimated that the CME may impact Parker Solar Probe, OSIRIS-APEX (minor impact), and Europa Clipper (glancing blow).  The leading edge of the CME will reach Parker Solar Probe at 2026-11-16T08:24Z and its flank will reach OSIRIS-APEX at 2026-11-17T20:00Z, and Europa Clipper at 2026-11-18T06:00Z (plus minus 7 hours). \n\nLinks to the movies of the modeled event (includes CMEs: 2026-11-14T2"
+  },
+  {
+    "messageType": "CME",
+    "messageID": "20261115-AL-002",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/49569/1",
+    "messageIssueTime": "2026-11-15T14:32Z",
+    "linkedEvents": [
+      {
+        "activityID": "2026-11-14T22:15:00-CME-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CME/49557/-1"
+      },
+      {
+        "activityID": "2026-11-14T22:15:00-CME-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CMEAnalysis/49567/-1"
+      },
+      {
+        "activityID": "WSA-ENLIL/49568/1",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/WSA-ENLIL/49568/-1"
+      }
+    ],
+    "messageBody": "## Community Coordinated Modeling Center Database Of Notifications, Knowledge, Information ( CCMC DONKI )\n## Message Type: Space Weather Notification - CME update (OSIRIS-APEX, Parker Solar Probe, Europa Clipper, Missions Near Earth)\n##\n## Message Issue Date: 2026-11-15T14:32:06Z\n## Message ID: 20261115-AL-002\n##\n## Disclaimer: NOAA's Space Weather Prediction Center is the United States Government official source for space weather forecasts. This \"Experimental Research Information\" consists of preliminary NASA research products and should be interpreted and used accordingly.\n\n\n## Summary:\n\nUpdate on CME with ID 2026-11-14T22:15:00-CME-001 (see previous notification 20261115-AL-001).  Based on preliminary analysis by the Moon to Mars Space Weather Analysis Office and heliospheric modeling carried out at NASA Community Coordinated Modeling Center, it is estimated that this CME may affect OSIRIS-APEX, Parker Solar Probe, and Europa Clipper (glancing blow).  The leading edge of the CME may reach OSIRIS-APEX at 2026-11-17T13:03Z and Parker Solar Probe at 2026-11-16T04:21Z, and the flank of the CME may reach Europa Clipper at 2026-11-17T23:00Z (plus minus 7 hours). \n\nThe simulation also indicates that the CME may have a glancing blow at NASA missions near Earth.  Simulations indicate that the flank of the CME will reach NASA missions near Earth at about 2026-11-18T07:00Z (plus minus "
+  },
+  {
+    "messageType": "Report",
+    "messageID": "20261118-7D-001",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/49646/1",
+    "messageIssueTime": "2026-11-18T21:03Z",
+    "linkedEvents": [
+      {
+        "activityID": "20261111-7D-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/Report/49627/-1"
+      }
+    ],
+    "messageBody": "## Community Coordinated Modeling Center Database Of Notifications, Knowledge, Information (CCMC DONKI)\n## Message Type: Weekly Space Weather Summary Report for November 11, 2026 - November 17, 2026\n##\n## Message Issue Date: 2026-11-18T21:03:05Z\n## Report Coverage Begin Date: 2026-11-11T00:00Z\n## Report Coverage End Date: 2026-11-17T23:59Z\n## Message ID: 20261118-7D-001\n##\n## Disclaimer: NOAA's Space Weather Prediction Center is the United States Government official source for space weather forecasts. This \"Experimental Research Information\" consists of preliminary NASA research products and should be interpreted and used accordingly.\n\n\n## Summary:\n\nSolar activity was at moderate levels during this reporting period with 3 M-class flares and 9 C-type CMEs (see details below).   \n\nBased on preliminary analysis by the Moon to Mars Space Weather Analysis Office and heliospheric modeling carried out at NASA Community Coordinated Modeling Center, it was estimated that the following CME was predicted to impact missions near Earth:\n\nCME Starting time  | Predicted Impacts (plus minus 7 hours)\n-----------------------------------------------------------------------------\n2026-11-14T22:15Z   NASA missions near Earth at 2026-11-18T07:00Z (glancing blow), Kp index 2-4 (below minor)\n       (see notifications 20261115-AL-001 and 20261115-AL-002).\n\nIt was also estimated that the following CMEs "
+  },
+  {
+    "messageType": "Report",
+    "messageID": "20261125-7D-001",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/49766/1",
+    "messageIssueTime": "2026-11-25T21:08Z",
+    "linkedEvents": [
+      {
+        "activityID": "20261118-7D-001",
+        "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/Report/49755/-1"
+      }
+    ],
+    "messageBody": "## Community Coordinated Modeling Center Database Of Notifications, Knowledge, Information (CCMC DONKI)\n## Message Type: Weekly Space Weather Summary Report for November 18, 2026 - November 24, 2026\n##\n## Message Issue Date: 2026-11-25T21:08:08Z\n## Report Coverage Begin Date: 2026-11-18T00:00Z\n## Report Coverage End Date: 2026-11-24T23:59Z\n## Message ID: 20261125-7D-001\n##\n## Disclaimer: NOAA's Space Weather Prediction Center is the United States Government official source for space weather forecasts. This \"Experimental Research Information\" consists of preliminary NASA research products and should be interpreted and used accordingly.\n\n\n# Summary:\n\nSolar activity was at moderate levels during this reporting period with 2 M-class flares and 4 C-type CMEs (see details below).   \n\nGeomagnetic activity was at minor levels with Kp index (a measure of geomagnetic activity, ranging 0-9) <=5.00 for the reporting period. The highest value of Kp = 5.00 occurred during the synoptic period of 2026-11-19T00:00Z to 2026-11-19T03:00Z. This enhancement in geomagnetic activity was likely associated with the arrival of a coronal hole high speed stream detected at L1 by SOLAR-1 on 2026-11-17, at the end of the previous reporting period.\n\nThe > 2.0 MeV energetic electron flux in the Earth's outer radiation belt briefly crossed the threshold level of 1000 pfu at 2026-11-18T16:30Z (see notification "
+  }
+]
