@@ -1,5 +1,11 @@
 # space
 
+## 1.1.1
+
+### Patch Changes
+
+- 4815b61: New link preview image: a large Earth with the name and what the app shows, instead of a plain screenshot.
+
 ## 1.1.0
 
 ### Minor Changes
