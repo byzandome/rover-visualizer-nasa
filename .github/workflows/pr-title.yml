@@ -1,0 +1,23 @@
+# The PR title becomes the squash commit on main, so it has to follow Conventional Commits.
+name: PR title
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node
+      - run: npm ci --ignore-scripts
+      - run: printf '%s\n' "$PR_TITLE" | npx --no-install commitlint
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
