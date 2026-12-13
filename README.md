@@ -1,27 +1,34 @@
-# RoverVisualizerNasa
+# Rover Visualizer
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.0.1.
+A space dashboard built on NASA open data, with a dark glass interface.
 
-## Development server
+- **Mars**: live photos from Perseverance and Curiosity, plus the Spirit and Opportunity archives,
+  with filters kept in the URL, a full-screen viewer, favorites and saved searches.
+- **Asteroids**: near-Earth objects on a radar and a table.
+- **Space weather**: solar events of the last 30 days.
+- **Earth**: full-disc images from the EPIC camera.
+- **Overview**: rover telemetry and the Astronomy Picture of the Day.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Independent project, not affiliated with or endorsed by NASA.
 
-## Code scaffolding
+## Run it
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Requires [mise](https://mise.jdx.dev). Nothing is installed globally.
 
-## Build
+```bash
+mise install
+mise x -- npm install
+cp .env.example .env.local   # add your free key from https://api.nasa.gov
+mise x -- npm start          # http://localhost:4200
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Deploy to Vercel
 
-## Running unit tests
+1. Import the repository in Vercel. `vercel.json` already sets the build and output.
+2. Add the environment variable `NASA_API_KEY`.
+3. Deploy. The key stays in the `api/nasa` function and never reaches the browser.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Stack
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Angular 22, Tailwind CSS 4, Vitest, Vercel Functions. See [AGENTS.md](AGENTS.md) for architecture,
+conventions and data sources.
