@@ -3,19 +3,19 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { daysAgo, toDay } from '../../core/data/api-request';
+import { daysAgo } from '../../core/data/api-request';
 import { DailyPicture } from '../../core/data/daily-picture';
 import { eventsRequest, parseNotifications } from '../../core/data/donki';
 import { earthRequest, parseEarthImages } from '../../core/data/epic';
 import { asteroidsRequest, parseAsteroids } from '../../core/data/neows';
 import { ROVERS } from '../../core/models/rover';
-import { Radar } from '../../shared/ui/radar';
 import { StateView } from '../../shared/ui/state-view';
 import { RoverTelemetry } from '../mars/rover-telemetry';
+import { EarthStage } from './space/earth-stage';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe, DecimalPipe, RouterLink, Radar, RoverTelemetry, StateView],
+  imports: [DatePipe, DecimalPipe, RouterLink, EarthStage, RoverTelemetry, StateView],
   templateUrl: './dashboard.html',
 })
 export default class Dashboard {
@@ -23,7 +23,8 @@ export default class Dashboard {
 
   // Each module has its own request, so one outage never blanks the page.
   protected readonly asteroids = httpResource(
-    () => asteroidsRequest(toDay(new Date()), toDay(new Date())),
+    // NeoWs serves at most a week at a time.
+    () => asteroidsRequest(daysAgo(0), daysAgo(-6)),
     { parse: parseAsteroids },
   );
   protected readonly events = httpResource(() => eventsRequest(daysAgo(29), daysAgo(0)), {

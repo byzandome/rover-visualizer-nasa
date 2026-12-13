@@ -1,52 +1,18 @@
-<section class="grid items-center gap-8 pb-12 lg:grid-cols-[minmax(0,1fr)_26rem]">
-  <div>
-    <h1 class="text-3xl leading-tight sm:text-5xl sm:leading-tight">What NASA sees right now</h1>
-    <p class="mt-5 max-w-xl text-lg text-pretty text-mist">
-      The newest pictures from Mars, the asteroids passing Earth today, what the Sun has been doing
-      and our planet seen from a million miles away.
-    </p>
-    <div class="mt-7 flex flex-wrap gap-3">
-      <a routerLink="/mars" class="btn btn-primary [--accent:var(--color-rust)]">
-        Explore Mars photos
-      </a>
-      <a routerLink="/asteroids" class="btn">Track asteroids</a>
-    </div>
-  </div>
-
-  <div class="rounded-[2rem] p-5 glass">
-    @if (asteroids.hasValue()) {
-      <app-radar [asteroids]="asteroids.value()" />
-    } @else if (asteroids.isLoading()) {
-      <app-state-view kind="loading" [compact]="true" />
-    } @else {
-      <app-state-view
-        kind="error"
-        message="Today’s asteroids are not available."
-        (retry)="asteroids.reload()"
-      />
-    }
-  </div>
-</section>
-
-<section aria-labelledby="rovers-heading" class="pb-12">
-  <h2 id="rovers-heading" class="mb-4 text-xl">On Mars</h2>
-  <div class="grid gap-4 md:grid-cols-2">
-    @for (rover of rovers; track rover.id) {
-      <article class="rounded-3xl p-5 glass">
-        <div class="mb-4 flex items-center justify-between gap-3">
-          <h3 class="font-display">{{ rover.name }}</h3>
-          <a [routerLink]="['/mars', rover.id]" class="btn">
-            See photos<span class="sr-only"> from {{ rover.name }}</span>
-          </a>
-        </div>
-        <app-rover-telemetry [rover]="rover" />
-      </article>
-    }
-  </div>
-</section>
+<!-- Full bleed, and up under the floating header. -->
+<div class="relative left-1/2 -mt-26 mb-10 w-screen -translate-x-1/2 bg-void max-lg:pt-20">
+  <app-earth-stage [asteroids]="asteroids.hasValue() ? asteroids.value() : []" />
+  @if (asteroids.error()) {
+    <app-state-view
+      class="mx-auto block max-w-md px-4"
+      kind="error"
+      message="This week’s asteroids are not available."
+      (retry)="asteroids.reload()"
+    />
+  }
+</div>
 
 <div class="grid gap-4 lg:grid-cols-5">
-  <section aria-labelledby="apod-heading" class="overflow-hidden rounded-3xl tile lg:col-span-3">
+  <section aria-labelledby="apod-heading" class="overflow-hidden rounded-lg tile lg:col-span-3">
     @if (apod.hasValue()) {
       @if (apod.value().image) {
         <img
@@ -58,8 +24,8 @@
           class="aspect-video w-full bg-hull object-cover"
         />
       }
-      <div class="p-6">
-        <h2 id="apod-heading" class="text-lg">{{ apod.value().title }}</h2>
+      <div class="p-5">
+        <h2 id="apod-heading" class="heading">{{ apod.value().title }}</h2>
         <p class="mt-2 text-sm text-mist">
           Astronomy picture of the day. Credit: {{ apod.value().credit }}
         </p>
@@ -81,8 +47,8 @@
         height="1080"
         class="aspect-video w-full bg-hull object-cover"
       />
-      <div class="p-6">
-        <h2 id="apod-heading" class="text-lg">Astronomy picture of the day</h2>
+      <div class="p-5">
+        <h2 id="apod-heading" class="heading">Astronomy picture of the day</h2>
         <p class="mt-2 text-mist" role="status">
           {{ apod.isLoading() ? 'Loading today’s picture…' : 'Today’s picture is not available.' }}
         </p>
@@ -94,42 +60,8 @@
   </section>
 
   <div class="grid content-start gap-4 lg:col-span-2">
-    <section
-      aria-labelledby="sun-heading"
-      class="rounded-3xl p-6 glass [--accent:var(--color-solar)]"
-    >
-      <h2 id="sun-heading" class="text-lg">The Sun lately</h2>
-      @if (events.hasValue()) {
-        <ul class="mt-4 grid gap-3">
-          @for (event of latestEvents(); track event.id) {
-            <li class="border-l-2 border-solar/50 pl-3">
-              <p class="font-semibold">{{ event.label }}</p>
-              <p class="text-sm text-mist tabular-nums">
-                {{ event.time | date: 'd MMM, HH:mm' : 'UTC' }} UTC
-                @if (event.speedKms) {
-                  at {{ event.speedKms | number }} km/s
-                }
-              </p>
-            </li>
-          } @empty {
-            <li class="text-mist">No events in the last 30 days.</li>
-          }
-        </ul>
-        <a routerLink="/space-weather" class="btn mt-4">See all space weather</a>
-      } @else if (events.isLoading()) {
-        <app-state-view class="mt-4" kind="loading" [compact]="true" />
-      } @else {
-        <app-state-view
-          class="mt-4"
-          kind="error"
-          message="Space weather is not available."
-          (retry)="events.reload()"
-        />
-      }
-    </section>
-
-    <section aria-labelledby="earth-heading" class="rounded-3xl p-6 glass">
-      <h2 id="earth-heading" class="text-lg">Home</h2>
+    <section aria-labelledby="earth-heading" class="rounded-lg p-5 glass">
+      <h2 id="earth-heading" class="heading">Our planet today</h2>
       @if (earth.hasValue() && earth.value()[0]; as image) {
         <a routerLink="/earth" class="mt-4 flex items-center gap-5">
           <img
@@ -158,5 +90,53 @@
         />
       }
     </section>
+
+    <section aria-labelledby="sun-heading" class="rounded-lg p-5 glass">
+      <h2 id="sun-heading" class="heading">The Sun lately</h2>
+      @if (events.hasValue()) {
+        <ul class="mt-4 grid gap-3">
+          @for (event of latestEvents(); track event.id) {
+            <li class="border-l-2 border-accent/50 pl-3">
+              <p class="font-semibold">{{ event.label }}</p>
+              <p class="text-sm text-mist tabular-nums">
+                {{ event.time | date: 'd MMM, HH:mm' : 'UTC' }} UTC
+                @if (event.speedKms) {
+                  at {{ event.speedKms | number }} km/s
+                }
+              </p>
+            </li>
+          } @empty {
+            <li class="text-mist">No events in the last 30 days.</li>
+          }
+        </ul>
+        <a routerLink="/space-weather" class="btn mt-4">See all space weather</a>
+      } @else if (events.isLoading()) {
+        <app-state-view class="mt-4" kind="loading" [compact]="true" />
+      } @else {
+        <app-state-view
+          class="mt-4"
+          kind="error"
+          message="Space weather is not available."
+          (retry)="events.reload()"
+        />
+      }
+    </section>
   </div>
 </div>
+
+<section aria-labelledby="rovers-heading" class="pt-8">
+  <h2 id="rovers-heading" class="heading mb-4">Next stop: Mars</h2>
+  <div class="grid gap-4 md:grid-cols-2">
+    @for (rover of rovers; track rover.id) {
+      <article class="rounded-lg p-5 glass">
+        <div class="mb-4 flex items-center justify-between gap-3">
+          <h3 class="heading">{{ rover.name }}</h3>
+          <a [routerLink]="['/mars', rover.id]" class="btn">
+            See photos<span class="sr-only"> from {{ rover.name }}</span>
+          </a>
+        </div>
+        <app-rover-telemetry [rover]="rover" />
+      </article>
+    }
+  </div>
+</section>
