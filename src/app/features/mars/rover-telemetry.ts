@@ -19,7 +19,7 @@ import { StateView } from '../../shared/ui/state-view';
         height="360"
         loading="lazy"
         [alt]="'Newest photo from ' + rover().name"
-        class="mb-4 aspect-video w-full rounded-2xl bg-hull object-cover"
+        class="mb-4 aspect-video w-full rounded-lg bg-hull object-cover"
       />
       <dl class="grid grid-cols-3 gap-2 text-sm">
         <div>

@@ -9,7 +9,7 @@ import { StateView } from '../../shared/ui/state-view';
 @Component({
   selector: 'app-earth',
   imports: [DatePipe, DecimalPipe, PageHeader, StateView],
-  host: { class: 'block [--accent:var(--color-terra)]' },
+  host: { class: 'block' },
   template: `
     <app-page-header
       heading="Earth from deep space"
@@ -31,12 +31,12 @@ import { StateView } from '../../shared/ui/state-view';
     @if (images.hasValue()) {
       @if (selected(); as image) {
         @if (!date() && image.takenAt.slice(0, 10) !== today) {
-          <p class="mb-4 rounded-2xl px-4 py-3 text-sm text-mist tile" role="status">
+          <p class="mb-4 rounded-lg px-4 py-3 text-sm text-mist tile" role="status">
             No images from today yet. Showing the most recent, from
             {{ image.takenAt | date: 'd MMM y' : 'UTC' }}.
           </p>
         }
-        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <img
             [src]="image.src"
             width="1080"
@@ -44,7 +44,7 @@ import { StateView } from '../../shared/ui/state-view';
             [alt]="'Earth on ' + (image.takenAt | date: 'longDate' : 'UTC')"
             class="mx-auto aspect-square w-full max-w-2xl mix-blend-screen"
           />
-          <div class="rounded-3xl p-5 glass">
+          <div class="rounded-lg p-5 glass">
             <dl class="grid gap-3 text-sm">
               <div>
                 <dt class="text-mist">Taken</dt>
@@ -68,7 +68,7 @@ import { StateView } from '../../shared/ui/state-view';
                 <li>
                   <button
                     type="button"
-                    class="block w-full rounded-full border-2 border-transparent aria-pressed:border-terra"
+                    class="block w-full rounded-full border-2 border-transparent aria-pressed:border-accent"
                     [attr.aria-pressed]="index === frame()"
                     [attr.aria-label]="'Image taken at ' + (item.takenAt | date: 'HH:mm' : 'UTC')"
                     (click)="frame.set(index)"

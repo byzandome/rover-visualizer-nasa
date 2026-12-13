@@ -29,12 +29,12 @@
     <p class="mb-4 text-mist" role="status">
       {{ asteroids.value().length }} objects, {{ hazardous() }} classed as potentially hazardous.
     </p>
-    <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-      <div class="rounded-3xl p-5 glass">
+    <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div class="rounded-lg p-5 glass">
         <app-radar [asteroids]="asteroids.value()" />
       </div>
       <div
-        class="overflow-x-auto rounded-3xl tile"
+        class="overflow-x-auto rounded-lg tile"
         role="region"
         tabindex="0"
         aria-label="Asteroid table"

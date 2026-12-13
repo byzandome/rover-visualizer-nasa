@@ -13,7 +13,7 @@ import { Component, input, output } from '@angular/core';
         <div class="skeleton h-28"></div>
       </div>
     } @else {
-      <div class="grid justify-items-center gap-3 rounded-2xl px-6 py-10 text-center tile">
+      <div class="grid justify-items-center gap-3 rounded-lg px-6 py-10 text-center tile">
         <p class="max-w-md text-mist" [attr.role]="kind() === 'error' ? 'alert' : null">
           {{ message() }}
         </p>

@@ -15,7 +15,7 @@ import { PhotoGrid } from '../../shared/ui/photo-grid';
     @if (favorites.items().length) {
       <app-photo-grid [photos]="favorites.items()" />
     } @else {
-      <div class="grid justify-items-center gap-4 rounded-2xl px-6 py-12 text-center tile">
+      <div class="grid justify-items-center gap-4 rounded-lg px-6 py-12 text-center tile">
         <p class="text-mist">
           Nothing saved yet. Tap the heart on any rover photo to keep it here.
         </p>

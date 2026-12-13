@@ -13,7 +13,7 @@ import { Lightbox } from './lightbox';
     <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
       @for (photo of photos(); track photo.id; let index = $index) {
         <li
-          class="relative overflow-hidden rounded-2xl tile [contain-intrinsic-size:auto_300px] [content-visibility:auto]"
+          class="relative overflow-hidden rounded-lg tile [contain-intrinsic-size:auto_300px] [content-visibility:auto]"
         >
           <button type="button" class="block w-full text-left" (click)="selected.set(index)">
             <img
@@ -40,7 +40,7 @@ import { Lightbox } from './lightbox';
           <button
             type="button"
             class="btn-icon absolute top-2 right-2"
-            [class.text-rust]="favorites.has(photo.id)"
+            [class.text-accent]="favorites.has(photo.id)"
             [attr.aria-pressed]="favorites.has(photo.id)"
             [attr.aria-label]="'Favorite ' + photo.title"
             (click)="favorites.toggle(photo)"

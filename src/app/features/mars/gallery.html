@@ -2,7 +2,7 @@
   <a routerLink="/mars" class="btn">All rovers</a>
 </app-page-header>
 
-<div class="grid gap-6" [class.lg:grid-cols-[18rem_1fr]]="info().status === 'active'">
+<div class="grid gap-4" [class.lg:grid-cols-[18rem_1fr]]="info().status === 'active'">
   @if (info().status === 'active') {
     <div>
       <button
@@ -27,7 +27,7 @@
         id="filters"
         tabindex="-1"
         aria-label="Filters"
-        class="rounded-3xl p-5 glass max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:max-h-[85dvh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-b-none max-lg:bg-hull lg:sticky lg:top-24"
+        class="rounded-lg p-5 glass max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:max-h-[85dvh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-b-none max-lg:bg-hull lg:sticky lg:top-24"
         [class.max-lg:hidden]="!sheetOpen()"
         (keydown.escape)="sheetOpen.set(false)"
       >
@@ -42,14 +42,14 @@
         />
 
         @if (savedHere().length) {
-          <h2 class="mt-8 mb-2 text-sm">Saved searches</h2>
+          <h2 class="heading mt-8 mb-2">Saved searches</h2>
           <ul class="grid gap-2">
             @for (item of savedHere(); track item.id) {
               <li class="flex items-center gap-2">
                 <a
                   [routerLink]="['/mars', item.rover]"
                   [queryParams]="params(item)"
-                  class="flex min-h-11 flex-1 items-center rounded-xl px-3 text-sm tile hover:bg-white/10"
+                  class="flex min-h-11 flex-1 items-center rounded-lg px-3 text-sm tile hover:bg-white/10"
                   (click)="sheetOpen.set(false)"
                 >
                   {{ describe(item) }}
@@ -80,7 +80,7 @@
 
   <section aria-label="Photos" class="min-w-0">
     @if (info().status === 'archive') {
-      <p class="mb-4 rounded-2xl px-4 py-3 text-sm text-mist tile">
+      <p class="mb-4 rounded-lg px-4 py-3 text-sm text-mist tile">
         This mission ended on {{ info().ended | date: 'd MMM y' }}. These pictures come from the
         NASA image library, which does not record the sol or camera of each one.
       </p>
@@ -92,7 +92,7 @@
     }
 
     @if (feed.showingLatest()) {
-      <p class="mb-4 rounded-2xl px-4 py-3 text-sm text-mist tile" role="status">
+      <p class="mb-4 rounded-lg px-4 py-3 text-sm text-mist tile" role="status">
         No photos from today yet. Showing the most recent ones.
       </p>
     }

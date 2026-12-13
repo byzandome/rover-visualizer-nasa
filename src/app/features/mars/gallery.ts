@@ -36,7 +36,7 @@ import { PhotoFeed } from './photo-feed';
     StateView,
   ],
   providers: [PhotoFeed],
-  host: { class: 'block [--accent:var(--color-rust)]' },
+  host: { class: 'block' },
   templateUrl: './gallery.html',
 })
 export class Gallery {

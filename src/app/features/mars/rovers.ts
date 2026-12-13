@@ -8,7 +8,7 @@ import { RoverTelemetry } from './rover-telemetry';
 @Component({
   selector: 'app-rovers',
   imports: [DatePipe, RouterLink, PageHeader, RoverTelemetry],
-  host: { class: 'block [--accent:var(--color-rust)]' },
+  host: { class: 'block' },
   template: `
     <app-page-header
       heading="Mars rovers"
@@ -17,9 +17,9 @@ import { RoverTelemetry } from './rover-telemetry';
 
     <div class="grid gap-4 md:grid-cols-2">
       @for (rover of active; track rover.id) {
-        <article class="flex flex-col gap-5 rounded-3xl p-6 glass">
+        <article class="flex flex-col gap-5 rounded-lg p-5 glass">
           <div>
-            <h2 class="text-xl">{{ rover.name }}</h2>
+            <h2 class="heading">{{ rover.name }}</h2>
             <p class="mt-2 text-mist">{{ rover.summary }}</p>
             <p class="mt-1 text-sm text-mist">
               Landed {{ rover.landed | date: 'd MMM y' }} in {{ rover.site }}.
@@ -33,12 +33,12 @@ import { RoverTelemetry } from './rover-telemetry';
       }
     </div>
 
-    <h2 class="mt-12 mb-4 text-lg">Finished missions</h2>
+    <h2 class="heading mt-8 mb-4">Finished missions</h2>
     <div class="grid gap-4 md:grid-cols-2">
       @for (rover of archive; track rover.id) {
-        <article class="flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6 tile">
+        <article class="flex flex-wrap items-center justify-between gap-4 rounded-lg p-5 tile">
           <div>
-            <h3 class="font-display">{{ rover.name }}</h3>
+            <h3 class="heading">{{ rover.name }}</h3>
             <p class="mt-2 text-sm text-mist">{{ rover.summary }}</p>
             <p class="text-sm text-mist">
               {{ rover.landed | date: 'y' }} to {{ rover.ended | date: 'y' }}

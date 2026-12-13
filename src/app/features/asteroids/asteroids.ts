@@ -10,7 +10,7 @@ import { StateView } from '../../shared/ui/state-view';
 @Component({
   selector: 'app-asteroids',
   imports: [DatePipe, DecimalPipe, PageHeader, Radar, StateView],
-  host: { class: 'block [--accent:var(--color-ion)]' },
+  host: { class: 'block' },
   templateUrl: './asteroids.html',
 })
 export default class Asteroids {

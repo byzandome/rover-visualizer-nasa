@@ -9,7 +9,7 @@ import { StateView } from '../../shared/ui/state-view';
 @Component({
   selector: 'app-space-weather',
   imports: [DatePipe, DecimalPipe, PageHeader, StateView],
-  host: { class: 'block [--accent:var(--color-solar)]' },
+  host: { class: 'block' },
   template: `
     <app-page-header
       heading="Space weather"
@@ -41,21 +41,21 @@ import { StateView } from '../../shared/ui/state-view';
           }
         </div>
 
-        <ol class="ml-2 grid gap-4 border-l border-solar/35 pl-6">
+        <ol class="ml-2 grid gap-4 border-l border-accent/35 pl-6">
           @for (event of visible(); track event.id) {
             <li class="relative">
               <span
-                class="absolute top-6 -left-[1.85rem] size-2.5 rounded-full bg-solar outline-4 outline-void"
+                class="absolute top-6 -left-[1.85rem] size-2.5 rounded-full bg-accent outline-4 outline-void"
                 aria-hidden="true"
               ></span>
-              <article class="rounded-2xl p-5 tile">
-                <h2 class="text-sm">{{ event.label }}</h2>
+              <article class="rounded-lg p-5 tile">
+                <h2 class="heading">{{ event.label }}</h2>
                 <p class="mt-2 text-sm text-mist tabular-nums">
                   <time [attr.datetime]="event.time">
                     {{ event.time | date: 'd MMM y, HH:mm' : 'UTC' }} UTC
                   </time>
                   @if (event.speedKms) {
-                    <span class="ml-3 text-solar">{{ event.speedKms | number }} km/s</span>
+                    <span class="ml-3 text-accent">{{ event.speedKms | number }} km/s</span>
                   }
                 </p>
                 <p class="mt-3 max-w-prose text-pretty break-words">{{ event.summary }}</p>
