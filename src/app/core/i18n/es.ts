@@ -1,10 +1,23 @@
 import type { Dictionary } from './en';
 
 export const es: Dictionary = {
-  description:
-    'La Tierra ahora mismo, los asteroides que pasan cerca, el clima del Sol y fotos de Marte, con datos abiertos de la NASA.',
+  descriptions: {
+    overview:
+      'La Tierra ahora mismo, los asteroides que pasan cerca, el clima del Sol y fotos de Marte, con datos abiertos de la NASA.',
+    mars: 'Fotos de los rovers Curiosity, Perseverance, Spirit y Opportunity en Marte.',
+    marsPhotos:
+      'Fotos originales tomadas en Marte por los rovers de la NASA, filtradas por sol, fecha y cámara.',
+    asteroids:
+      'Asteroides cercanos a la Tierra que pasan hoy y esta semana: distancia, tamaño y velocidad.',
+    spaceWeather:
+      'Erupciones solares y sus efectos en los últimos 30 días, según las notificaciones DONKI de la NASA.',
+    earth:
+      'Toda la cara iluminada de la Tierra, fotografiada desde el espacio profundo por la cámara EPIC.',
+    favorites: 'Las fotos que marcaste, guardadas solo en este navegador.',
+    notFound: 'No hay ninguna página en esta dirección.',
+  },
   titles: {
-    overview: 'Space',
+    overview: 'Space · La Tierra, asteroides y Marte',
     mars: 'Rovers de Marte',
     marsPhotos: 'Fotos de Marte',
     asteroids: 'Asteroides',

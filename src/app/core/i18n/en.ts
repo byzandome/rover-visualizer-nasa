@@ -1,9 +1,20 @@
 /** Every text of the interface. The other languages must have the same shape. */
 export const en = {
-  description:
-    'The Earth right now, the asteroids passing by, the weather of the Sun and pictures from Mars, built on NASA open data.',
+  descriptions: {
+    overview:
+      'The Earth right now, the asteroids passing by, the weather of the Sun and pictures from Mars, built on NASA open data.',
+    mars: 'Photos from the Curiosity, Perseverance, Spirit and Opportunity rovers on Mars.',
+    marsPhotos: 'Raw photos taken on Mars by NASA rovers, filtered by sol, date and camera.',
+    asteroids:
+      'Near-Earth asteroids making their closest approach today and this week: distance, size and speed.',
+    spaceWeather:
+      'Solar eruptions and their effects over the last 30 days, from NASA’s DONKI notifications.',
+    earth: 'The whole sunlit side of the Earth, photographed from deep space by the EPIC camera.',
+    favorites: 'The photos you marked, stored in this browser only.',
+    notFound: 'There is no page at this address.',
+  },
   titles: {
-    overview: 'Space',
+    overview: 'Space · Earth, asteroids and Mars',
     mars: 'Mars rovers',
     marsPhotos: 'Mars photos',
     asteroids: 'Asteroids',
