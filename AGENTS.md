@@ -63,6 +63,8 @@ proxy.conf.mjs         Dev server equivalent of the proxy
 - Every data view handles loading, empty and error with a retry (`app-state-view`). One failing
   source must never blank the whole page.
 - Write the failing test first. Parsers are tested against fixtures, not the network.
+- A new route needs its `titles` and `descriptions` entries and, if it is public, a line in
+  `public/sitemap.xml`.
 - Pass `i18n.locale()` to the date and number pipes. Text written by NASA stays in English and is
   marked with `lang="en"`.
 - Date-only strings (`2021-02-18`) are calendar days: do **not** format them with a `'UTC'` time
