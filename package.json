@@ -3,6 +3,7 @@
   "description": "A space dashboard built on NASA open data: the Earth first, then the planets around it.",
   "license": "MIT",
   "version": "1.0.0",
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -70,5 +71,12 @@
     "*.{css,json,md,mjs,js,toml}": [
       "prettier --write --ignore-unknown"
     ]
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false,
+    "@parcel/watcher": false,
+    "fsevents": false
   }
 }
