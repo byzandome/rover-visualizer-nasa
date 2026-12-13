@@ -3,6 +3,11 @@
   "framework": "angular",
   "buildCommand": "npm run build",
   "outputDirectory": "dist/space/browser",
+  "git": {
+    "deploymentEnabled": {
+      "changeset-release/**": false
+    }
+  },
   "rewrites": [
     { "source": "/api/nasa/:path*", "destination": "/api/nasa?path=:path*" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
