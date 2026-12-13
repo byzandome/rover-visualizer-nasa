@@ -127,3 +127,7 @@ Installed in `.claude/skills` and pinned in `skills-lock.json`.
 [Conventional Commits](https://www.conventionalcommits.org), enforced by commitlint:
 `feat: add rover comparison`. Husky runs lint-staged on `pre-commit`, commitlint on `commit-msg`,
 and tests plus build on `pre-push`.
+
+Pull requests target `main` and are squash merged with the PR title, so the title is a Conventional
+Commit too. User-visible changes carry a changeset (`mise x -- npm run changeset`); see
+[CONTRIBUTING.md](CONTRIBUTING.md#releases).

@@ -1,0 +1,32 @@
+# With pending changesets, opens or updates the version PR. Without them, tags the version in
+# package.json and publishes its GitHub release, if it does not exist yet.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node
+      - run: npm ci --ignore-scripts
+      - uses: changesets/action@66d7d1ddafddf1ef45f98ee51a7496f9cdadb2f4 # v2.1.2
+        with:
+          version-script: npm run version-packages
+          publish-script: npx --no-install changeset git-tag
+          commit-message: 'chore(release): version packages'
+          pr-title: 'chore(release): version packages'
