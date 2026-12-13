@@ -1,0 +1,60 @@
+import { DatePipe } from '@angular/common';
+import { Component, inject, input, signal } from '@angular/core';
+import { Photo } from '../../core/models/photo';
+import { Favorites } from '../../core/stores/favorites';
+import { Icon } from './icon';
+import { Lightbox } from './lightbox';
+
+@Component({
+  selector: 'app-photo-grid',
+  imports: [DatePipe, Icon, Lightbox],
+  host: { class: 'block' },
+  template: `
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+      @for (photo of photos(); track photo.id; let index = $index) {
+        <li
+          class="relative overflow-hidden rounded-2xl tile [contain-intrinsic-size:auto_300px] [content-visibility:auto]"
+        >
+          <button type="button" class="block w-full text-left" (click)="selected.set(index)">
+            <img
+              [src]="photo.thumb"
+              [alt]="photo.title"
+              loading="lazy"
+              decoding="async"
+              width="320"
+              height="320"
+              class="aspect-square w-full bg-hull object-cover"
+            />
+            <span class="block px-3 py-2">
+              <span class="block truncate text-sm font-semibold">
+                {{ photo.cameraName || photo.title }}
+              </span>
+              <span class="block text-xs text-mist tabular-nums">
+                {{ photo.takenAt | date: 'd MMM y' : 'UTC' }}
+                @if (photo.sol !== null) {
+                  (sol {{ photo.sol }})
+                }
+              </span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="btn-icon absolute top-2 right-2"
+            [class.text-rust]="favorites.has(photo.id)"
+            [attr.aria-pressed]="favorites.has(photo.id)"
+            [attr.aria-label]="'Favorite ' + photo.title"
+            (click)="favorites.toggle(photo)"
+          >
+            <app-icon name="heart" [filled]="favorites.has(photo.id)" />
+          </button>
+        </li>
+      }
+    </ul>
+    <app-lightbox [photos]="photos()" [(index)]="selected" />
+  `,
+})
+export class PhotoGrid {
+  readonly photos = input.required<Photo[]>();
+  protected readonly favorites = inject(Favorites);
+  protected readonly selected = signal<number | null>(null);
+}

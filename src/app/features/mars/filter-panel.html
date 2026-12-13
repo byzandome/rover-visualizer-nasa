@@ -1,0 +1,56 @@
+<form [formRoot]="form" class="grid gap-5">
+  <label class="grid gap-2 text-sm font-semibold">
+    Camera
+    <select class="field" [formField]="form.camera">
+      <option value="">All cameras</option>
+      @for (camera of rover().cameras; track camera.id) {
+        <option [value]="camera.id">{{ camera.label }}</option>
+      }
+    </select>
+  </label>
+
+  <fieldset class="grid gap-2">
+    <legend class="mb-2 text-sm font-semibold">Search by</legend>
+    <div class="flex gap-4">
+      <label class="flex min-h-11 items-center gap-2 text-sm">
+        <input type="radio" value="date" class="accent-rust" [formField]="form.mode" />
+        Earth date
+      </label>
+      <label class="flex min-h-11 items-center gap-2 text-sm">
+        <input type="radio" value="sol" class="accent-rust" [formField]="form.mode" />
+        Martian sol
+      </label>
+    </div>
+    @if (form.mode().value() === 'date') {
+      <input
+        type="date"
+        class="field"
+        aria-label="Earth date"
+        [min]="rover().landed"
+        [attr.max]="today"
+        [formField]="form.date"
+      />
+    } @else {
+      <input
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        class="field"
+        aria-label="Martian sol"
+        placeholder="1000…"
+        [formField]="form.sol"
+      />
+    }
+    <p class="text-xs text-mist">A sol is one Martian day, counted from the landing.</p>
+  </fieldset>
+
+  <div class="grid gap-2">
+    <button type="submit" class="btn btn-primary">Search photos</button>
+    <div class="grid grid-cols-2 gap-2 [&_.btn]:px-2 [&_.btn]:whitespace-nowrap">
+      <button type="button" class="btn" [disabled]="!filtered()" (click)="reset()">Reset</button>
+      <button type="button" class="btn" [disabled]="!filtered()" (click)="save.emit()">
+        Save search
+      </button>
+    </div>
+  </div>
+</form>

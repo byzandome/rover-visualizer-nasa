@@ -1,0 +1,92 @@
+<dialog
+  #dialog
+  aria-label="Photo viewer"
+  tabindex="-1"
+  class="m-0 h-dvh max-h-none w-screen max-w-none overscroll-contain bg-void/95 p-0 text-frost"
+  (close)="close()"
+  (keydown.arrowLeft)="step(-1)"
+  (keydown.arrowRight)="step(1)"
+>
+  @if (photo(); as photo) {
+    <div class="flex h-full flex-col pb-[env(safe-area-inset-bottom)]">
+      <div class="flex items-center justify-between gap-4 p-4">
+        <p class="text-sm text-mist tabular-nums">{{ index()! + 1 }} of {{ photos().length }}</p>
+        <button type="button" class="btn-icon" aria-label="Close viewer" (click)="close()">
+          <app-icon name="close" />
+        </button>
+      </div>
+
+      <div
+        class="relative min-h-0 flex-1 touch-pan-y px-4"
+        (pointerdown)="swipeFrom($event)"
+        (pointerup)="swipeTo($event)"
+      >
+        <img
+          [src]="photo.src"
+          width="1200"
+          height="900"
+          [alt]="photo.title"
+          class="size-full object-contain select-none"
+          draggable="false"
+        />
+        <button
+          type="button"
+          class="btn-icon absolute top-1/2 left-4 -translate-y-1/2"
+          aria-label="Previous photo"
+          [disabled]="index() === 0"
+          (click)="step(-1)"
+        >
+          <app-icon name="previous" />
+        </button>
+        <button
+          type="button"
+          class="btn-icon absolute top-1/2 right-4 -translate-y-1/2"
+          aria-label="Next photo"
+          [disabled]="index() === photos().length - 1"
+          (click)="step(1)"
+        >
+          <app-icon name="next" />
+        </button>
+      </div>
+
+      <div class="m-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 glass">
+        <div class="min-w-0">
+          <p class="font-semibold text-pretty">{{ photo.title }}</p>
+          <p class="mt-1 text-sm text-mist">
+            {{ rovers[photo.rover].name }}, {{ photo.takenAt | date: 'd MMM y' : 'UTC' }}
+            @if (photo.sol !== null) {
+              (sol {{ photo.sol }})
+            }
+            @if (photo.cameraName) {
+              with the {{ photo.cameraName }} camera
+            }
+          </p>
+          <p class="text-xs text-mist">{{ photo.credit }}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <p class="text-sm" aria-live="polite">{{ notice() }}</p>
+          <button
+            type="button"
+            class="btn-icon"
+            [attr.aria-pressed]="favorites.has(photo.id)"
+            aria-label="Favorite"
+            (click)="favorites.toggle(photo)"
+          >
+            <app-icon name="heart" [filled]="favorites.has(photo.id)" />
+          </button>
+          <button type="button" class="btn-icon" aria-label="Share" (click)="share(photo)">
+            <app-icon name="share" />
+          </button>
+          <button
+            type="button"
+            class="btn-icon"
+            aria-label="Download original"
+            (click)="download(photo)"
+          >
+            <app-icon name="download" />
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</dialog>
