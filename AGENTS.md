@@ -14,7 +14,8 @@ app plus one Vercel function, and it is not affiliated with NASA.
 - Stage files by name. Do not use `git add .`.
 - The NASA API key lives in `.env.local` and in Vercel environment variables. It must never reach
   the browser bundle, a fixture or a commit.
-- Code, comments, UI copy, commit messages and docs are written in English.
+- Code, comments, commit messages and docs are written in English. UI copy is written in English and
+  Spanish: every text goes in `core/i18n/en.ts` and `es.ts`, never in a template.
 
 ## Commands
 
@@ -62,6 +63,8 @@ proxy.conf.mjs         Dev server equivalent of the proxy
 - Every data view handles loading, empty and error with a retry (`app-state-view`). One failing
   source must never blank the whole page.
 - Write the failing test first. Parsers are tested against fixtures, not the network.
+- Pass `i18n.locale()` to the date and number pipes. Text written by NASA stays in English and is
+  marked with `lang="en"`.
 - Date-only strings (`2021-02-18`) are calendar days: do **not** format them with a `'UTC'` time
   zone, it shifts them a day back. Full ISO timestamps are formatted in UTC.
 
@@ -88,12 +91,15 @@ plus a test.
 
 ## Design system
 
-Black, minimal, flat glass. Tokens live in `@theme` in `src/styles.css`, and
+Minimal, flat glass, black by default with a light theme. Tokens live in `@theme` in `src/styles.css`,
+the light values under `:root[data-theme='light']`, and
 `design/design-system.spec.ts` fails when a template steps outside these rules.
 
 - Colour: one accent (`accent`, amber) for primary actions, selection and highlights. `hazard` and
   `danger` only mark potentially hazardous objects, always with a ring too, so colour is not the only
   cue. Text is `frost`, secondary text `mist`, borders `line`, pane fill `pane`.
+- Themes: use the tokens (`frost/10`, not `white/10`) so both work. The 3D colours are in
+  `features/dashboard/space/palette.ts`.
 - Surfaces: `glass` (blurred) for a few large panes, `tile` (same look, no blur) for anything
   repeated. No shadows.
 - Shape: `rounded-lg` everywhere; `rounded-full` only for dots and round images.

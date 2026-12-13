@@ -1,7 +1,7 @@
 # Space
 
 A space dashboard built on NASA open data: the Earth first, then the planets around it.
-Black, minimal and flat. Its home is [space.zandome.dev](https://space.zandome.dev).
+Minimal and flat, in dark or light, in English or Spanish. Its home is [space.zandome.dev](https://space.zandome.dev).
 
 ## What is in it
 
