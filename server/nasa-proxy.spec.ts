@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { handleNasaRequest } from './nasa-proxy';
+import { handleNasaRequest } from './nasa-proxy.js';
 
 const KEY = 'secret-key';
 const call = (query: string, fetcher = vi.fn(async () => new Response('[]')), key: string = KEY) =>

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ROVER_LIST } from '../src/app/core/models/rover';
+import { ROVER_LIST } from '../src/app/core/models/rover.js';
 
 const ORIGIN = 'https://space.zandome.dev';
 const read = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : '');

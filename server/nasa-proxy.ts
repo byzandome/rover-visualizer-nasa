@@ -1,4 +1,4 @@
-import { newYorkClock } from '../src/app/core/data/apod-schedule';
+import { newYorkClock } from '../src/app/core/data/apod-schedule.js';
 
 const API = 'https://api.nasa.gov/';
 const APOD = 'https://science.nasa.gov/wp-json/wp/v2/apod-basic';
