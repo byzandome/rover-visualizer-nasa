@@ -1,12 +1,14 @@
 # Space
 
-[![The Space overview: a line-art Earth with its day and night, and the asteroids passing by this week](.github/assets/header.png)](https://space.zandome.dev)
+[![Space: the Earth right now, the asteroids passing by and the rovers on Mars](public/og.png)](https://space.zandome.dev)
 
 What is happening around our planet right now? Space answers with NASA open data: which asteroids
 are passing by this week, what the Sun has been throwing at us, how the Earth looked from deep space
 and what the rovers are seeing on Mars.
 
 **[Explore it live at space.zandome.dev](https://space.zandome.dev)**
+
+[![The Space overview: a line-art Earth with its day and night, and the asteroids passing by this week](.github/assets/header.png)](https://space.zandome.dev)
 
 ## What you can do
 
